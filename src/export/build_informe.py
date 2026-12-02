@@ -5,7 +5,10 @@ Ejecutar desde la raíz:  python src/export/build_informe.py
 Las cifras se calculan desde data/processed/; las imágenes salen de images/.
 """
 import sys
+from pathlib import Path
+
 import pandas as pd
+import reportlab
 from reportlab.lib import colors
 from reportlab.lib.enums import TA_CENTER
 from reportlab.lib.pagesizes import A4
@@ -13,24 +16,26 @@ from reportlab.lib.styles import ParagraphStyle
 from reportlab.lib.units import cm
 from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.ttfonts import TTFont
+from reportlab.pdfgen import canvas
 from reportlab.platypus import (BaseDocTemplate, Frame, Image, KeepTogether, PageBreak, PageTemplate,
                                 CondPageBreak, Paragraph, Spacer, Table, TableStyle)
 from PIL import Image as PILImage
 
 sys.path.append(".")
 from src.common import explotar, separar  # noqa: E402
+from src.data.comportamiento import cargar  # noqa: E402
 
-FD = "/usr/share/fonts/truetype/dejavu/"
-pdfmetrics.registerFont(TTFont("DV", FD + "DejaVuSans.ttf"))
-pdfmetrics.registerFont(TTFont("DV-B", FD + "DejaVuSans-Bold.ttf"))
-pdfmetrics.registerFont(TTFont("DV-I", FD + "DejaVuSans-Oblique.ttf"))
-pdfmetrics.registerFontFamily("DV", normal="DV", bold="DV-B", italic="DV-I", boldItalic="DV-B")
+FD = Path(reportlab.__file__).parent / "fonts"
+for nombre, archivo in [("DV", "Vera.ttf"), ("DV-B", "VeraBd.ttf"),
+                        ("DV-I", "VeraIt.ttf"), ("DV-BI", "VeraBI.ttf")]:
+    pdfmetrics.registerFont(TTFont(nombre, str(FD / archivo)))
+pdfmetrics.registerFontFamily("DV", normal="DV", bold="DV-B", italic="DV-I", boldItalic="DV-BI")
 
 AZUL, NARANJA, GRIS, OSC = colors.HexColor("#2563EB"), colors.HexColor("#F97316"), colors.HexColor("#6B7280"), colors.HexColor("#0F172A")
 S = {
     "p": ParagraphStyle("p", fontName="DV", fontSize=9.2, leading=13.5, spaceAfter=5),
-    "h1": ParagraphStyle("h1", fontName="DV-B", fontSize=15, leading=19, textColor=AZUL, spaceBefore=6, spaceAfter=8),
-    "h2": ParagraphStyle("h2", fontName="DV-B", fontSize=10.5, leading=14, textColor=OSC, spaceBefore=6, spaceAfter=3),
+    "h1": ParagraphStyle("h1", fontName="DV-B", fontSize=15, leading=19, textColor=AZUL, spaceBefore=6, spaceAfter=8, keepWithNext=True),
+    "h2": ParagraphStyle("h2", fontName="DV-B", fontSize=10.5, leading=14, textColor=OSC, spaceBefore=6, spaceAfter=3, keepWithNext=True),
     "b": ParagraphStyle("b", fontName="DV", fontSize=9.2, leading=13, leftIndent=12, bulletIndent=2, spaceAfter=2),
     "cap": ParagraphStyle("cap", fontName="DV-I", fontSize=7.8, leading=10, textColor=GRIS, spaceAfter=7, alignment=TA_CENTER),
     "td": ParagraphStyle("td", fontName="DV", fontSize=7.9, leading=10.2),
@@ -67,7 +72,7 @@ def tabla(filas, anchos, cabecera=True):
 
 def pie(c, doc):
     c.saveState(); c.setFont("DV", 7.5); c.setFillColor(GRIS)
-    c.drawString(2 * cm, 1.1 * cm, "StreamView Analytics · ADY1104 Visualización de datos · EA3")
+    c.drawString(2 * cm, 1.1 * cm, "StreamView Analytics · ADY1104 Visualización de datos · EFT")
     c.drawRightString(A4[0] - 2 * cm, 1.1 * cm, f"{doc.page}"); c.restoreState()
 
 
@@ -92,14 +97,34 @@ fin = pd.read_csv("data/processed/catalogo_financiero.csv")
 real = fin[fin["presupuesto_realista"]]
 n_tit, n_fin = len(cat), len(fin)
 cal_m, cal_s = cat.loc[cat.type == "Movie", "calificacion"].mean(), cat.loc[cat.type == "TV Show", "calificacion"].mean()
-sp = {t: g["popularity"].corr(g["calificacion"], method="spearman") for t, g in cat.dropna(subset=["calificacion"]).groupby("type")}
+sp = {}
+for tipo, grupo in cat.dropna(subset=["popularity", "calificacion"]).groupby("type"):
+    rangos = grupo[["popularity", "calificacion"]].rank()
+    sp[tipo] = rangos["popularity"].corr(rangos["calificacion"])
 roi_ag, roi_med, roi_prom = fin.revenue.sum() / fin.budget.sum(), fin.roi.median(), real.roi.mean()
 no_rec = (fin.roi < 1).mean() * 100
-q1 = real.budget.quantile(0.25)
+q1 = fin.budget.quantile(0.25)
 n_bajo = int(((real.budget <= q1) & (real.roi >= 3)).sum())
 f = lambda x, d=1: f"{x:,.{d}f}".replace(",", "X").replace(".", ",").replace("X", ".")
 n = lambda x: f"{int(x):,}".replace(",", ".")
 IM = "images/eda/"; DB = "images/dashboard/"
+equipo = "Christopher Freymuth y Fernando Carter"
+datos_ep1 = cargar()
+cuentas = pd.DataFrame(datos_ep1["cuentas"])
+consumo = pd.DataFrame(datos_ep1["consumo"])
+dispositivos = pd.DataFrame(datos_ep1["dispositivos"])
+valoraciones = pd.DataFrame(datos_ep1["valoraciones"])
+n_cuentas = cuentas["cuentas"].sum()
+n_sesiones = consumo["sesiones"].sum()
+n_resenas = valoraciones["resenas"].sum()
+bajas_pct = cuentas["bajas"].sum() / n_cuentas * 100
+buffer_pct = dispositivos["con_buffer"].sum() / n_sesiones * 100
+completado_pct = consumo["suma_completado"].sum() / n_sesiones
+csat = valoraciones["suma_csat"].sum() / n_resenas
+bajas_plan = cuentas.groupby("tipo_suscripcion")[["bajas", "cuentas"]].sum()
+bajas_plan["porcentaje"] = bajas_plan["bajas"] / bajas_plan["cuentas"] * 100
+sesiones_genero = consumo.groupby("genero")["sesiones"].sum().sort_values(ascending=False)
+sesiones_equipo = dispositivos.groupby("dispositivo")["sesiones"].sum()
 
 # ----------------------------------------------------------- INFORME ----
 H = []
@@ -113,21 +138,23 @@ H += [Spacer(1, 6), P("Resumen", "h2"), P(
     "dashboards interactivos para el Directorio y la Gerencia de Contenidos, y entrega evidencia para decidir adquisiciones. "
     f"Hallazgos principales: la popularidad es una señal débil de calidad (Spearman {f(sp['Movie'], 2)} en películas y {f(sp['TV Show'], 2)} en series); "
     f"las series están mejor evaluadas ({f(cal_s, 2)}) que las películas ({f(cal_m, 2)}); y financieramente la película mediana rinde {f(roi_med, 1)}x, "
-    f"con ≈{f(no_rec, 0)}% que no recupera su presupuesto. La evaluación crítica detectó brechas de confiabilidad, coherencia y narrativa, que se corrigieron en esta etapa.")]
+    f"con ≈{f(no_rec, 0)}% que no recupera su presupuesto. En el extracto académico de comportamiento, "
+    f"{f(bajas_pct)}% de las cuentas figura en baja y {f(buffer_pct)}% de las sesiones registra al menos un error de buffer.")]
 
 H += [P("1. Descripción del problema de negocio", "h1"),
       P("StreamView Analytics es una plataforma de streaming por suscripción, fundada en 2018, que distribuye películas, series y producciones originales en Latinoamérica. "
         "Cada área usa reportes independientes con criterios distintos, lo que genera múltiples versiones de un mismo indicador, ejecutivos que dedican su tiempo a interpretar reportes, "
         "decisiones de adquisición con información parcial e imposibilidad de comparar con rapidez géneros, países y desempeño financiero.")]
-H += [P("<b>Pregunta rectora:</b> ¿qué caracteriza al catálogo, qué contenido genera más interés y valoración, y qué evidencia financiera respalda las decisiones de adquisición de nuevas películas? "
-        "Es un problema descriptivo y de comunicación visual (Visual Analytics), no predictivo.")]
+H += [P("<b>Preguntas rectoras</b> ¿Qué evidencia respalda las decisiones de adquisición? "
+        "¿Cómo varían las bajas, el consumo y la experiencia de reproducción entre los segmentos observados?")]
 
 H += [P("2. Objetivos del proyecto", "h1"), P("<b>Objetivo general.</b> Transformar los datos del catálogo en conocimiento visual, confiable y accionable que apoye decisiones de inversión y adquisición de contenido."),
       P("<b>Objetivos específicos</b>")] + B([
     "Caracterizar el catálogo por tipo, género, país, idioma y período (EDA).",
     "Medir qué contenido genera más popularidad y mejor calificación, y si ambas se relacionan.",
     "Evaluar la evidencia financiera (presupuesto, ingresos, ROI) disponible para películas.",
-    "Entregar dos dashboards interactivos con KPIs y filtros, uno por audiencia, más una vista de calidad de datos.",
+    "Entregar vistas interactivas de catálogo, comportamiento y calidad de datos.",
+    "Comparar el estado de cuenta por plan y los patrones de consumo y experiencia del extracto EP1.",
     "Evaluar críticamente la solución y aplicar mejoras verificables.",
     "Dejar el proyecto reproducible y documentado."])
 
@@ -137,7 +164,7 @@ H += tabla([["Audiencia", "Decisión que apoya", "Propósito comunicacional", "V
             ["Gerencia de Contenidos y Adquisición", "Qué géneros, países y películas priorizar", "<b>Explorar y persuadir</b> con evidencia: relaciones, rankings y finanzas", "Dashboard Analítico"],
             ["Data & Analytics", "Qué tan confiable es cada indicador", "<b>Auditar</b>: faltantes, distribuciones, anomalías", "Calidad y EDA"]],
            [3.4 * cm, 4 * cm, 6.2 * cm, 3.4 * cm])
-H += [P("Marketing y Producto son audiencias secundarias: usan el dashboard analítico para segmentar por género, país e idioma.")]
+H += [P("<b>Producto, Marketing y Soporte</b> usan Comportamiento para comparar bajas, consumo, buffer y CSAT.")]
 
 H += [P("4. Descripción de las fuentes de datos", "h1")]
 H += tabla([["Fuente", "Contenido", "Observaciones"],
@@ -153,7 +180,14 @@ H += [P("<b>Calidad y decisiones de limpieza</b> (20 documentadas en <i>reports/
     "Presupuestos inferiores a USD 10.000 se excluyen de los rankings de ROI (producen ROI de millones de veces).",
     "La popularidad se compara por percentil dentro de cada tipo, porque series y películas usan escalas distintas.",
     "Limitación del extracto: ≈2.000 títulos por año (≈1.000 películas y ≈1.000 series), por lo que la serie temporal es plana.",
-    "<b>Alcance de los datos:</b> las fuentes son de <b>catálogo</b> (contenidos, popularidad, calificación, presupuesto, ingresos). No incluyen usuarios, reproducciones, suscripciones ni dispositivos; por lo tanto este análisis <b>no puede responder retención ni engagement</b> y no debe presentarse como si lo hiciera."])
+    "El catálogo Netflix aporta popularidad, calificación y finanzas. Los identificadores de contenido de EP1 pertenecen a un catálogo académico propio."])
+H += tabla([["Fuentes EP1", "Volumen y variables", "Integración"],
+            ["usuarios.csv", f"{n(n_cuentas)} cuentas. País, plan y estado.", "Una fila por user_id"],
+            ["contenidos.csv", f"{n(datos_ep1['titulos'])} títulos. Género.", "Una fila por content_id"],
+            ["reproducciones.csv", f"{n(n_sesiones)} sesiones. Minutos, porcentaje completado, dispositivo y buffer.", "Enriquece cada sesión por user_id y content_id"],
+            ["calificaciones.csv", f"{n(n_resenas)} reseñas. Nota del contenido y CSAT de soporte (1–5).", "Enriquece cada reseña por las mismas claves"]],
+           [4 * cm, 7 * cm, 6 * cm])
+H += [P("Las fuentes de sesiones y reseñas conservan su unidad de análisis. Las uniones validan las claves y en GitHub se publica únicamente el agregado.")]
 
 H += [P("5. Análisis exploratorio mediante visualizaciones", "h1"),
       P("El EDA siguió la estrategia analítica de la guía 3.1.1: comprender el problema, revisar variables y calidad, analizar cada variable, explorar relaciones, identificar patrones y formular hipótesis.")]
@@ -179,13 +213,20 @@ H += tabla([["Definición de ROI", "Valor", "Uso"],
             ["Promedio por película (presupuesto ≥ USD 10.000)", f"{f(roi_prom, 1)}x", "Inflado por pocos éxitos de bajo costo"],
             ["Promedio sin filtrar", f"{f(fin.roi.mean(), 0)}x", "Distorsionado por presupuestos cercanos a USD 1; no usar"]],
            [8 * cm, 2.4 * cm, 6.6 * cm])
-H += [img(IM + "08_presupuesto_vs_ingresos.png", W * 0.7, "Figura 10. Presupuesto vs. ingresos (log-log): bajo la línea roja la película pierde dinero."),
+H += [img(IM + "08_presupuesto_vs_ingresos.png", W * 0.7, "Figura 10. Bajo la línea roja, los ingresos son inferiores al presupuesto informado."),
       img(IM + "09_top_roi.png", W * 0.75, "Figura 11. Top 15 por ROI (presupuesto ≥ USD 10.000)."),
       P("5.5 Hipótesis surgidas", "h2")] + B([
     "H1. La popularidad no es sustituto de la calidad.",
     "H2. Asia (Japón y Corea del Sur) combina volumen y buena calificación; México y Colombia rinden en popularidad con poco volumen.",
     "H3. Las películas de bajo presupuesto con ROI atípico son oportunidades si el dato se valida (puede ser error de carga)."])
 
+H += [P("5.6 Comportamiento y experiencia", "h2")]
+H += tabla([["Pregunta", "Hallazgo", "Denominador"],
+            ["¿Cuántas cuentas figuran en baja?", f"{f(bajas_pct)}% del total", f"{n(n_cuentas)} cuentas EP1"],
+            ["¿Qué género se reproduce más?", f"Acción, {n(sesiones_genero['Acción'])} sesiones", f"{n(n_sesiones)} sesiones EP1"],
+            ["¿Qué tan frecuente es el buffer?", f"{f(buffer_pct)}% con al menos un error", f"{n(n_sesiones)} sesiones EP1"],
+            ["¿Cómo se evalúa el soporte?", f"{f(csat, 2)} de 5", f"{n(n_resenas)} reseñas EP1"]],
+           [6 * cm, 6 * cm, 5 * cm])
 H += [P("6. Justificación de las representaciones gráficas", "h1"),
       P("Cada gráfico se eligió según el tipo de variable y la pregunta que responde (patrones analíticos de la guía 3.1.1). Paleta única: azul = película, naranja = serie; sin 3D ni adornos.")]
 H += tabla([["Pregunta (patrón)", "Gráfico elegido", "Por qué", "Alternativa descartada"],
@@ -223,7 +264,8 @@ H += tabla([["Escena", "Mensaje", "Visual", "Dónde"],
 H += [P("Recursos narrativos aplicados: título y alcance visibles en cada vista, color con significado constante, anotaciones de limitaciones donde el dato engaña (serie plana, ROI atípico) y conclusiones calculadas que cambian con los filtros.")]
 
 H += [P("8. Diseño e implementación del dashboard interactivo", "h1"),
-      P("<b>Arquitectura.</b> Datos crudos → <i>src/data/clean_data.py</i> (limpieza y reglas de negocio) → <i>data/processed/</i> → dashboards. Tecnologías: Streamlit y Plotly (dashboard principal), Dash (vista financiera), D3 (treemap), Matplotlib/Seaborn (EDA) y un modelo en estrella con medidas DAX para Power BI (el archivo .pbix se construye con la guía incluida).")]
+      P("<b>Arquitectura.</b> Los scripts de limpieza y agregación preparan los datos de entrada para las vistas de Streamlit y Plotly. "
+        "El proyecto incluye Dash para finanzas, D3 para el treemap, Matplotlib y Seaborn para el EDA y un modelo con medidas DAX para Power BI.")]
 H += tabla([["Componente", "Contenido"],
             ["KPIs", "Títulos, películas, series, países, idiomas, géneros, popularidad y calificación promedio; KPIs financieros (presupuesto, ingresos, ROI) en el analítico"],
             ["Filtros", "Tipo, rango de años, género; en el analítico además país, idioma y rango de calificación. Todos actualizan KPIs y gráficos; el alcance se muestra bajo el título"],
@@ -242,7 +284,7 @@ H += tabla([["Fortaleza", "Evidencia verificable", "Por qué importa para decidi
             ["Reglas de negocio visibles", "Nota solo con ≥ 10 votos, 0 = «sin dato» y definición de ROI en la portada y en los tooltips", "El mismo indicador significa lo mismo para todos"],
             ["Limpieza trazable", "20 decisiones documentadas en reports/data_quality/cleaning_summary.csv", "Los números se pueden auditar"],
             ["Interacción útil", "3 filtros en el ejecutivo y 6 en el analítico; alcance visible; umbrales ajustables; exportación CSV", "El usuario explora sin pedir un reporte nuevo"],
-            ["Autocrítica verificable", "6 mejoras con antes→después (docs/mejoras_ea3.md) y página de calidad de datos", "La solución revela cuánta confianza merece cada cifra"],
+            ["Autocrítica verificable", "6 mejoras documentadas (docs/mejoras_ea3.md) y página de calidad de datos", "La solución revela cuánta confianza merece cada cifra"],
             ["Reproducibilidad", "El proyecto se ejecutó desde una copia limpia sin errores; datos procesados incluidos", "Otro equipo puede repetir y verificar el análisis"]],
            [3.6 * cm, 7.4 * cm, 6 * cm])
 H += [P("9.2 Principales decisiones de diseño y su justificación", "h2")]
@@ -255,7 +297,7 @@ H += tabla([["Decisión", "Alternativa considerada", "Justificación"],
            [4.2 * cm, 3.6 * cm, 9.2 * cm])
 H += [P("9.3 Limitaciones, sesgos y riesgos, con medidas de mitigación", "h2")]
 H += tabla([["Tipo", "Descripción y evidencia", "Riesgo para la decisión", "Mitigación"],
-            ["Limitación de alcance", "Solo datos de catálogo: sin usuarios, reproducciones, suscripciones ni dispositivos", "Responder retención o engagement con datos que no lo sustentan", "Declarar el alcance en cada vista; solicitar esas tablas (prioridad 1); no inferir comportamiento desde la popularidad"],
+            ["Retención en el tiempo", "EP1 contiene el estado actual de cuenta y sesiones sin fecha", "Confundir la proporción en baja con una tasa mensual", "Rotular estado del extracto y solicitar fechas de reproducción y baja para calcular cohortes"],
             ["Sesgo de cobertura financiera", "Solo el 22% de las películas tiene datos financieros, y son las más conocidas: mediana de 1.007 votos vs. 101 y popularidad relativa de 0,70 vs. 0,44", "Creer que el ROI describe todo el catálogo cuando describe películas grandes", "Rotular «solo películas con datos financieros»; usar ROI mediano; solicitar mayor cobertura"],
             ["Sesgo de selección en la calificación", "Solo 64% de los títulos tiene ≥ 10 votos y esos son más populares (mediana de popularidad 11,1 vs. 9,4 en películas; 40,6 vs. 33,6 en series)", "La nota refleja títulos conocidos, no el catálogo completo", "Umbral visible y ajustable; mostrar el % con calificación válida en la página de calidad"],
             ["Sesgo de origen", "El inglés es el 43,7% de los títulos y Estados Unidos el 34,2%", "Rankings dominados por volumen, no por rendimiento", "Mínimo de títulos por país; comparar nota y percentil de popularidad, no solo cantidad"],
@@ -264,7 +306,7 @@ H += tabla([["Tipo", "Descripción y evidencia", "Riesgo para la decisión", "Mi
             ["Riesgo de datos atípicos", "ROI promedio sin filtrar de 781x por presupuestos cercanos a USD 1", "Invertir basándose en un error de carga", "Filtro de presupuesto ≥ USD 10.000, pestaña de anomalías y validación en la fuente"],
             ["Riesgo de interpretación", "Correlaciones débiles (Spearman 0,17 a 0,23)", "Tomar asociación por causalidad o popularidad por calidad", "Advertencias «correlación ≠ causalidad»; decisión final humana"]],
            [2.7 * cm, 5.1 * cm, 4.2 * cm, 5 * cm])
-H += [P("9.4 Mejoras implementadas en esta etapa (antes → después)", "h2")]
+H += [P("9.4 Mejoras implementadas", "h2")]
 H += tabla([["ID", "Limitación detectada (antes)", "Mejora implementada (después)"],
             ["M1", "No se veía cuán confiables eran los resultados", "Página «Calidad y EDA»: faltantes, distribuciones, correlaciones y anomalías"],
             ["M2", "Cifras del EDA distintas a las de los dashboards (nota 5,69 vs. 6,63; Pearson 0,03; «crecimiento sostenido»)", "Criterio único en todo el proyecto; Spearman por tipo; tres definiciones de ROI documentadas"],
@@ -276,7 +318,7 @@ H += tabla([["ID", "Limitación detectada (antes)", "Mejora implementada (despu�
 H += [P("9.5 Oportunidades de mejora, priorizadas", "h2"),
       P("Criterio: impacto sobre la decisión dividido por el esfuerzo. La clasificación es un juicio del equipo, no una medición. Las mejoras ya implementadas (M1 a M6) están en la sección 9.4 y en <i>docs/mejoras_ea3.md</i>.")]
 H += tabla([["Prio.", "Mejora", "Impacto", "Esfuerzo", "Viabilidad y fundamento"],
-            ["1", "Solicitar tablas de usuarios, reproducciones y suscripciones, más clasificación etaria y cobertura financiera", "Alto", "Medio (depende del proveedor)", "Viable como requerimiento formal; habilita analizar retención y engagement, hoy imposibles"],
+            ["1", "Solicitar fechas de reproducción y baja e historial de planes", "Alto", "Medio (depende del proveedor)", "Habilita retención por cohorte y seguimiento de cambios de plan"],
             ["2", "Pruebas automatizadas de limpieza y KPI", "Alto", "Bajo", "Evita repetir el problema de cifras distintas entre documentos (mejora M2)"],
             ["3", "Prueba de usabilidad con 3 a 5 usuarios de Directorio y Contenidos", "Alto", "Bajo", "Comprueba que la Lectura rápida y los filtros se entienden; no hay evidencia de uso real todavía"],
             ["4", "Desplegar el dashboard en la web", "Medio", "Bajo", "Acceso sin instalar Python; el código ya corre con Streamlit"],
@@ -295,9 +337,9 @@ H += tabla([["#", "Recomendación", "Evidencia", "Cautela"],
             ["R1", "No usar la popularidad como sustituto de la calidad; mirar ambas", f"Spearman {f(sp['Movie'], 2)}–{f(sp['TV Show'], 2)}", "Asociación, no causalidad"],
             ["R2", "Priorizar adquisiciones de Japón y Corea del Sur; pilotos de series de México y Colombia", "Dentro de cada tipo, Japón supera a EE. UU. (películas 6,90 vs. 6,26; series 7,45 vs. 7,21) y Corea del Sur también (6,82 y 7,34); series de México y Colombia con popularidad relativa 0,69 y 0,63 vs. 0,57 de EE. UU.", "Solo 53% (Corea) a 77% (México) de los títulos tiene nota; Colombia: 90 series"],
             ["R3", "Priorizar series Sci-Fi & Fantasy y Action & Adventure; películas de Aventura, Acción y Fantasía", "Series 7,45 y 7,43 de nota; películas con mayor popularidad relativa", "Popularidad es relativa, no reproducciones"],
-            ["R4", "Explorar películas de bajo presupuesto con ROI alto, validando antes el dato", f"{n_bajo} películas con presupuesto ≤ USD {f(q1 / 1e6, 0)} M y ROI ≥ 3", "Pueden ser errores de carga"],
+            ["R4", "Explorar películas de bajo presupuesto con ROI alto, validando antes el dato", f"{n_bajo} casos con presupuesto entre USD 10.000 y el percentil 25 (USD {n(round(q1))}) y ROI ≥ 3", "Pueden ser errores de carga"],
             ["R5", "Usar ROI mediano y % que no recupera inversión como referencia de riesgo", f"{f(roi_med, 1)}x y ≈{f(no_rec, 0)}%", "Solo 22% con datos financieros"],
-            ["R6", "Mejorar la fuente: clasificación etaria, reproducciones y cobertura financiera", "Limitaciones del extracto", "Depende del proveedor"],
+            ["R6", "Registrar fechas de reproducción y baja para medir retención por cohorte", "EP1 registra estado de cuenta y reproducciones sin fecha de evento", "Depende del proveedor"],
             ["R7", "Adoptar estos dashboards como versión única de cada indicador", "Problema de múltiples versiones", "Requiere gobierno de datos"]],
            [0.9 * cm, 6.2 * cm, 5.3 * cm, 4.6 * cm])
 H += [P("Estos resultados apoyan, no reemplazan, el criterio humano en decisiones de adquisición (ver <i>docs/etica_privacidad.md</i>).")]
@@ -312,12 +354,25 @@ H += tabla([["Decisión", "Sin la solución", "Con la solución (evidencia)", "C
             ["Rapidez de lectura directiva", "Se interpretan reportes largos", "KPIs y «Lectura rápida» con la conclusión primero", "Tiempo de lectura medido en la prueba de usabilidad (línea base por levantar)"]],
            [3 * cm, 3.9 * cm, 5.9 * cm, 4.2 * cm])
 
-H += [P("Anexo. Reproducción del proyecto", "h1"),
-      P("<font face='DV'>pip install -r requirements.txt<br/>python src/data/clean_data.py<br/>python notebooks/01_analisis_completo.py<br/>streamlit run dashboard/app.py<br/>python src/export/build_informe.py</font>"),
-      P("Estructura: data/ (crudos y procesados), src/ (código), notebooks/, dashboard/ (Streamlit), dash_app/, d3/, powerbi/, images/, reports/, docs/ y README.md.")]
+H += [P("10.4 Decisiones sobre comportamiento y experiencia", "h2"),
+      P(f"En el extracto EP1, {n(cuentas['bajas'].sum())} de {n(n_cuentas)} cuentas figuran en baja ({f(bajas_pct)}%). "
+        f"El plan Estándar registra {f(bajas_plan.loc['Estándar', 'porcentaje'])}% y Premium {f(bajas_plan.loc['Premium', 'porcentaje'])}%. "
+        "La diferencia orienta una revisión de cohortes antes de cambiar precios o beneficios."),
+      P(f"Acción reúne {n(sesiones_genero['Acción'])} de {n(n_sesiones)} sesiones. "
+        f"En promedio, cada sesión completó el {f(completado_pct)}% del contenido. "
+        f"El {f(buffer_pct)}% registró al menos un error de buffer. "
+        f"El CSAT medio fue {f(csat, 2)} de 5 entre {n(n_resenas)} reseñas."),
+      P(f"Producto puede empezar la revisión de calidad por Móvil, con {n(sesiones_equipo['Móvil (App)'])} sesiones, la mayor exposición del extracto. "
+        "Registrar los errores por versión de la aplicación y fecha permitirá comprobar si una corrección reduce la proporción de sesiones afectadas."),
+      P("El tablero permite filtrar país y plan. Las barras comparan magnitudes desde cero y las tablas muestran los denominadores. "
+        "La infografía reúne el estado de cuenta, el consumo y una acción para el Directorio."),
+      P("Anexo. Reproducción del proyecto", "h1"),
+      P("El README documenta la instalación, la ejecución de Streamlit y la regeneración de los PDF y el PowerPoint. "
+        "La guía docs/entrega_eft.md documenta las fuentes y cómo regenerar el agregado EP1.")]
 
 construir("docs/Informe_Ejecutivo_StreamView_EA3.pdf", H, "Informe ejecutivo<br/>StreamView Analytics",
-          "Visual Analytics del catálogo audiovisual<br/>ADY1104 Visualización de datos · Evaluación EP6 · Duoc UC<br/><br/>Integrantes: [completar]<br/>Docente: [completar] · Noviembre 2026")
+          "Catálogo, comportamiento y experiencia de reproducción<br/>ADY1104 Visualización de datos · Evaluación Final Transversal · Duoc UC<br/><br/>"
+          + equipo + "<br/>Diciembre de 2026")
 
 # ---------------------------------------------------------- RESUMEN ----
 R = [P("Resumen ejecutivo", "h1")]
@@ -331,19 +386,89 @@ R += [tk, Spacer(1, 8),
     f"<b>Las series se evalúan mejor</b> ({f(cal_s, 2)}) que las películas ({f(cal_m, 2)}), aunque solo el 38% de las series tiene nota válida.",
     "<b>Asia sobresale, comparando dentro de cada tipo:</b> Japón y Corea del Sur superan a EE. UU. en películas y en series; las series de México y Colombia rinden en popularidad con poco volumen.",
     f"<b>Finanzas:</b> la película mediana rinde {f(roi_med, 1)}x y ≈{f(no_rec, 0)}% no recupera su presupuesto; hay {n_bajo} películas de bajo presupuesto con ROI ≥ 3 que conviene validar.",
+    f"<b>Comportamiento:</b> {f(bajas_pct)}% de cuentas figuran en baja y {f(buffer_pct)}% de sesiones registran buffer. CSAT medio de {f(csat, 2)} de 5.",
     "<b>Límites del dato:</b> sin clasificación etaria, serie temporal plana y finanzas solo para el 22% de las películas."])
 R += [P("La solución propuesta", "h2"),
-      P("Tres vistas interactivas con KPIs, filtros y alcance visible: <b>Ejecutivo</b> (Directorio), <b>Analítico</b> (Contenidos y Adquisición) y <b>Calidad y EDA</b> (confiabilidad de los datos). "
+      P("Cuatro vistas interactivas con KPIs y filtros: <b>Ejecutivo</b>, <b>Analítico</b>, <b>Calidad y EDA</b> y <b>Comportamiento</b>. "
         "Tras la evaluación crítica se agregaron: lectura rápida con la conclusión primero, página de calidad de datos, cifras unificadas y exportación de lo filtrado.")]
 R += [P("Recomendaciones", "h2")] + B([
     "Decidir con popularidad <b>y</b> calificación, nunca solo con la primera.",
     "Priorizar adquisiciones de Asia y pilotos en México y Colombia.",
     "Validar en la fuente las películas de bajo presupuesto con ROI alto antes de invertir.",
     "Usar el ROI mediano y el porcentaje que no recupera inversión como referencia de riesgo.",
-    "Solicitar al proveedor clasificación etaria, reproducciones reales y más cobertura financiera.",
+    "Registrar fechas de sesión y baja para medir retención por cohorte.",
     "Adoptar estos dashboards como versión única de los indicadores."])
 R += [P("Impacto esperado", "h2"),
       P("La solución cambia qué evidencia ve quien decide: deja de usarse la popularidad como sustituto de la calidad, se adopta una referencia única de riesgo financiero (ROI mediano) y cada cifra muestra cuánta confianza merece. "
         "No se estiman ahorros porque no hay línea base; el informe propone cómo medir el impacto.")]
-construir("docs/Resumen_Ejecutivo_StreamView_EA3.pdf", R, "Resumen ejecutivo<br/>StreamView Analytics", "Hallazgos, solución y recomendaciones<br/>ADY1104 · EA3 · Duoc UC")
+construir("docs/Resumen_Ejecutivo_StreamView_EA3.pdf", R, "Resumen ejecutivo<br/>StreamView Analytics",
+          "Hallazgos, solución y recomendaciones<br/>ADY1104 · Evaluación Final Transversal · Duoc UC<br/>" + equipo)
+
+
+def infografia():
+    """Exporta la síntesis de comportamiento como una página vectorial."""
+    pdf = canvas.Canvas("docs/Infografia_Comportamiento_StreamView_EFT.pdf", pagesize=A4)
+    pdf.setTitle("StreamView Analytics | Comportamiento de usuarios")
+    pdf.setAuthor(equipo)
+    ancho, alto = A4
+    margen = 46
+    derecha = ancho - margen
+
+    def texto(x, y, valor, tamaño=10, color=OSC, fuente="DV"):
+        pdf.setFillColor(color)
+        pdf.setFont(fuente, tamaño)
+        pdf.drawString(x, alto - y, valor)
+
+    def rect(x, y, w, h, color):
+        pdf.setFillColor(color)
+        pdf.rect(x, alto - y - h, w, h, fill=1, stroke=0)
+
+    def barra(etiqueta, valor, maximo, unidad, y, acento):
+        texto(margen, y, etiqueta, 10)
+        rect(margen + 125, y - 10, 280, 12, colors.HexColor("#E2E8F0"))
+        rect(margen + 125, y - 10, 280 * valor / maximo, 12, acento)
+        texto(margen + 418, y, unidad, 10, OSC, "DV-B")
+
+    rect(0, 0, ancho, 144, OSC)
+    rect(margen, 36, 30, 4, NARANJA)
+    texto(margen, 65, "StreamView Analytics", 13, colors.HexColor("#BFDBFE"), "DV-B")
+    texto(margen, 103, "Cómo se usa la plataforma", 27, colors.white, "DV-B")
+    texto(margen, 124, "Extracto académico EP1 · Síntesis para el Directorio", 10, colors.HexColor("#E2E8F0"))
+
+    kpis = [(n(n_cuentas), "cuentas"), (n(n_sesiones), "reproducciones"),
+            (f(csat, 2) + " / 5", f"CSAT · {n(n_resenas)} reseñas")]
+    for i, (valor, etiqueta) in enumerate(kpis):
+        x = margen + i * (derecha - margen) / 3
+        texto(x, 193, valor, 25, AZUL, "DV-B")
+        texto(x, 212, etiqueta, 10, GRIS)
+    rect(margen, 231, derecha - margen, 1, colors.HexColor("#CBD5E1"))
+
+    texto(margen, 264, f"{f(bajas_pct)}% de las cuentas figura en baja", 18, OSC, "DV-B")
+    texto(margen, 286, "Porcentaje del total de cuentas en cada plan · escala de 0 a 20%", 9, GRIS)
+    for i, (plan, fila) in enumerate(bajas_plan.sort_values("porcentaje", ascending=False).iterrows()):
+        valor = fila["porcentaje"]
+        barra(plan, valor, 20, f"{f(valor)}%", 315 + i * 29, AZUL if i == 0 else colors.HexColor("#64748B"))
+
+    rect(margen, 397, derecha - margen, 1, colors.HexColor("#CBD5E1"))
+    texto(margen, 432, "Acción lidera las reproducciones", 18, OSC, "DV-B")
+    texto(margen, 453, "Sesiones por género · escala de 0 a 1.200", 9, GRIS)
+    for i, (genero, valor) in enumerate(sesiones_genero.items()):
+        barra(genero, valor, 1200, n(valor), 481 + i * 25, AZUL if i == 0 else colors.HexColor("#64748B"))
+
+    rect(margen, 616, derecha - margen, 134, colors.HexColor("#EFF6FF"))
+    texto(margen + 14, 642, "Priorizar el diagnóstico de buffer en Móvil", 15, OSC, "DV-B")
+    parrafo = P(f"El {f(buffer_pct)}% de las sesiones registra al menos un error de buffer. Móvil concentra "
+                f"{n(sesiones_equipo['Móvil (App)'])} reproducciones, el mayor volumen del extracto. "
+                "Producto puede revisar la calidad por versión de la aplicación y medir los cambios con eventos fechados.")
+    _, altura = parrafo.wrap(derecha - margen - 28, 92)
+    parrafo.drawOn(pdf, margen + 14, alto - 654 - altura)
+    texto(margen + 14, 728, "Las bajas son un estado observado. Medir retención por período requiere fechas.", 8, GRIS)
+
+    texto(margen, 782, "Fuente: cuatro tablas académicas de la EP1. Cálculos reproducibles en el repositorio.", 8, GRIS)
+    texto(margen, 798, equipo + " · ADY1104 · EFT 2026", 8, GRIS)
+    pdf.showPage()
+    pdf.save()
+
+
+infografia()
 print("ok")

@@ -1,0 +1,1796 @@
+{
+  "cuentas": [
+    {
+      "pais": "Argentina",
+      "tipo_suscripcion": "Básica",
+      "cuentas": 87,
+      "bajas": 12,
+      "espectadores": 87
+    },
+    {
+      "pais": "Argentina",
+      "tipo_suscripcion": "Estándar",
+      "cuentas": 80,
+      "bajas": 17,
+      "espectadores": 80
+    },
+    {
+      "pais": "Argentina",
+      "tipo_suscripcion": "Premium",
+      "cuentas": 34,
+      "bajas": 2,
+      "espectadores": 34
+    },
+    {
+      "pais": "Chile",
+      "tipo_suscripcion": "Básica",
+      "cuentas": 70,
+      "bajas": 9,
+      "espectadores": 69
+    },
+    {
+      "pais": "Chile",
+      "tipo_suscripcion": "Estándar",
+      "cuentas": 96,
+      "bajas": 16,
+      "espectadores": 94
+    },
+    {
+      "pais": "Chile",
+      "tipo_suscripcion": "Premium",
+      "cuentas": 45,
+      "bajas": 4,
+      "espectadores": 44
+    },
+    {
+      "pais": "Colombia",
+      "tipo_suscripcion": "Básica",
+      "cuentas": 85,
+      "bajas": 12,
+      "espectadores": 85
+    },
+    {
+      "pais": "Colombia",
+      "tipo_suscripcion": "Estándar",
+      "cuentas": 75,
+      "bajas": 15,
+      "espectadores": 75
+    },
+    {
+      "pais": "Colombia",
+      "tipo_suscripcion": "Premium",
+      "cuentas": 36,
+      "bajas": 3,
+      "espectadores": 36
+    },
+    {
+      "pais": "México",
+      "tipo_suscripcion": "Básica",
+      "cuentas": 65,
+      "bajas": 6,
+      "espectadores": 65
+    },
+    {
+      "pais": "México",
+      "tipo_suscripcion": "Estándar",
+      "cuentas": 89,
+      "bajas": 10,
+      "espectadores": 89
+    },
+    {
+      "pais": "México",
+      "tipo_suscripcion": "Premium",
+      "cuentas": 32,
+      "bajas": 4,
+      "espectadores": 31
+    },
+    {
+      "pais": "Perú",
+      "tipo_suscripcion": "Básica",
+      "cuentas": 87,
+      "bajas": 15,
+      "espectadores": 87
+    },
+    {
+      "pais": "Perú",
+      "tipo_suscripcion": "Estándar",
+      "cuentas": 74,
+      "bajas": 8,
+      "espectadores": 74
+    },
+    {
+      "pais": "Perú",
+      "tipo_suscripcion": "Premium",
+      "cuentas": 45,
+      "bajas": 5,
+      "espectadores": 45
+    }
+  ],
+  "consumo": [
+    {
+      "pais": "Argentina",
+      "tipo_suscripcion": "Básica",
+      "genero": "Acción",
+      "sesiones": 90,
+      "minutos": 6255,
+      "suma_completado": 4616.8
+    },
+    {
+      "pais": "Argentina",
+      "tipo_suscripcion": "Básica",
+      "genero": "Comedia",
+      "sesiones": 85,
+      "minutos": 5010,
+      "suma_completado": 4311.5
+    },
+    {
+      "pais": "Argentina",
+      "tipo_suscripcion": "Básica",
+      "genero": "Documental",
+      "sesiones": 93,
+      "minutos": 5979,
+      "suma_completado": 4810.9
+    },
+    {
+      "pais": "Argentina",
+      "tipo_suscripcion": "Básica",
+      "genero": "Drama",
+      "sesiones": 82,
+      "minutos": 5501,
+      "suma_completado": 3916.8
+    },
+    {
+      "pais": "Argentina",
+      "tipo_suscripcion": "Básica",
+      "genero": "Sci-Fi",
+      "sesiones": 62,
+      "minutos": 3689,
+      "suma_completado": 3583.2
+    },
+    {
+      "pais": "Argentina",
+      "tipo_suscripcion": "Estándar",
+      "genero": "Acción",
+      "sesiones": 101,
+      "minutos": 6750,
+      "suma_completado": 5265.6
+    },
+    {
+      "pais": "Argentina",
+      "tipo_suscripcion": "Estándar",
+      "genero": "Comedia",
+      "sesiones": 67,
+      "minutos": 4600,
+      "suma_completado": 3428.0
+    },
+    {
+      "pais": "Argentina",
+      "tipo_suscripcion": "Estándar",
+      "genero": "Documental",
+      "sesiones": 80,
+      "minutos": 4618,
+      "suma_completado": 4540.2
+    },
+    {
+      "pais": "Argentina",
+      "tipo_suscripcion": "Estándar",
+      "genero": "Drama",
+      "sesiones": 97,
+      "minutos": 6494,
+      "suma_completado": 5245.2
+    },
+    {
+      "pais": "Argentina",
+      "tipo_suscripcion": "Estándar",
+      "genero": "Sci-Fi",
+      "sesiones": 79,
+      "minutos": 5165,
+      "suma_completado": 4175.7
+    },
+    {
+      "pais": "Argentina",
+      "tipo_suscripcion": "Premium",
+      "genero": "Acción",
+      "sesiones": 42,
+      "minutos": 2637,
+      "suma_completado": 2262.3
+    },
+    {
+      "pais": "Argentina",
+      "tipo_suscripcion": "Premium",
+      "genero": "Comedia",
+      "sesiones": 35,
+      "minutos": 1897,
+      "suma_completado": 1781.7
+    },
+    {
+      "pais": "Argentina",
+      "tipo_suscripcion": "Premium",
+      "genero": "Documental",
+      "sesiones": 42,
+      "minutos": 2466,
+      "suma_completado": 2175.1
+    },
+    {
+      "pais": "Argentina",
+      "tipo_suscripcion": "Premium",
+      "genero": "Drama",
+      "sesiones": 34,
+      "minutos": 2070,
+      "suma_completado": 1873.3
+    },
+    {
+      "pais": "Argentina",
+      "tipo_suscripcion": "Premium",
+      "genero": "Sci-Fi",
+      "sesiones": 38,
+      "minutos": 2525,
+      "suma_completado": 2006.6
+    },
+    {
+      "pais": "Chile",
+      "tipo_suscripcion": "Básica",
+      "genero": "Acción",
+      "sesiones": 70,
+      "minutos": 3966,
+      "suma_completado": 3749.6
+    },
+    {
+      "pais": "Chile",
+      "tipo_suscripcion": "Básica",
+      "genero": "Comedia",
+      "sesiones": 63,
+      "minutos": 4357,
+      "suma_completado": 2971.8
+    },
+    {
+      "pais": "Chile",
+      "tipo_suscripcion": "Básica",
+      "genero": "Documental",
+      "sesiones": 53,
+      "minutos": 3463,
+      "suma_completado": 2745.0
+    },
+    {
+      "pais": "Chile",
+      "tipo_suscripcion": "Básica",
+      "genero": "Drama",
+      "sesiones": 71,
+      "minutos": 4862,
+      "suma_completado": 3801.2
+    },
+    {
+      "pais": "Chile",
+      "tipo_suscripcion": "Básica",
+      "genero": "Sci-Fi",
+      "sesiones": 68,
+      "minutos": 3949,
+      "suma_completado": 3957.7
+    },
+    {
+      "pais": "Chile",
+      "tipo_suscripcion": "Estándar",
+      "genero": "Acción",
+      "sesiones": 104,
+      "minutos": 6441,
+      "suma_completado": 4964.1
+    },
+    {
+      "pais": "Chile",
+      "tipo_suscripcion": "Estándar",
+      "genero": "Comedia",
+      "sesiones": 77,
+      "minutos": 5167,
+      "suma_completado": 4285.0
+    },
+    {
+      "pais": "Chile",
+      "tipo_suscripcion": "Estándar",
+      "genero": "Documental",
+      "sesiones": 93,
+      "minutos": 6136,
+      "suma_completado": 5124.8
+    },
+    {
+      "pais": "Chile",
+      "tipo_suscripcion": "Estándar",
+      "genero": "Drama",
+      "sesiones": 86,
+      "minutos": 5469,
+      "suma_completado": 4781.9
+    },
+    {
+      "pais": "Chile",
+      "tipo_suscripcion": "Estándar",
+      "genero": "Sci-Fi",
+      "sesiones": 89,
+      "minutos": 5283,
+      "suma_completado": 4916.8
+    },
+    {
+      "pais": "Chile",
+      "tipo_suscripcion": "Premium",
+      "genero": "Acción",
+      "sesiones": 60,
+      "minutos": 3938,
+      "suma_completado": 3312.4
+    },
+    {
+      "pais": "Chile",
+      "tipo_suscripcion": "Premium",
+      "genero": "Comedia",
+      "sesiones": 36,
+      "minutos": 2487,
+      "suma_completado": 2050.4
+    },
+    {
+      "pais": "Chile",
+      "tipo_suscripcion": "Premium",
+      "genero": "Documental",
+      "sesiones": 45,
+      "minutos": 2839,
+      "suma_completado": 2196.7
+    },
+    {
+      "pais": "Chile",
+      "tipo_suscripcion": "Premium",
+      "genero": "Drama",
+      "sesiones": 52,
+      "minutos": 3410,
+      "suma_completado": 2825.8
+    },
+    {
+      "pais": "Chile",
+      "tipo_suscripcion": "Premium",
+      "genero": "Sci-Fi",
+      "sesiones": 53,
+      "minutos": 3336,
+      "suma_completado": 2530.2
+    },
+    {
+      "pais": "Colombia",
+      "tipo_suscripcion": "Básica",
+      "genero": "Acción",
+      "sesiones": 94,
+      "minutos": 5913,
+      "suma_completado": 5073.8
+    },
+    {
+      "pais": "Colombia",
+      "tipo_suscripcion": "Básica",
+      "genero": "Comedia",
+      "sesiones": 71,
+      "minutos": 4420,
+      "suma_completado": 4318.9
+    },
+    {
+      "pais": "Colombia",
+      "tipo_suscripcion": "Básica",
+      "genero": "Documental",
+      "sesiones": 83,
+      "minutos": 5470,
+      "suma_completado": 4164.6
+    },
+    {
+      "pais": "Colombia",
+      "tipo_suscripcion": "Básica",
+      "genero": "Drama",
+      "sesiones": 87,
+      "minutos": 6160,
+      "suma_completado": 4154.3
+    },
+    {
+      "pais": "Colombia",
+      "tipo_suscripcion": "Básica",
+      "genero": "Sci-Fi",
+      "sesiones": 86,
+      "minutos": 5708,
+      "suma_completado": 4621.7
+    },
+    {
+      "pais": "Colombia",
+      "tipo_suscripcion": "Estándar",
+      "genero": "Acción",
+      "sesiones": 101,
+      "minutos": 6494,
+      "suma_completado": 4998.1
+    },
+    {
+      "pais": "Colombia",
+      "tipo_suscripcion": "Estándar",
+      "genero": "Comedia",
+      "sesiones": 60,
+      "minutos": 3896,
+      "suma_completado": 3290.6
+    },
+    {
+      "pais": "Colombia",
+      "tipo_suscripcion": "Estándar",
+      "genero": "Documental",
+      "sesiones": 52,
+      "minutos": 3322,
+      "suma_completado": 2430.1
+    },
+    {
+      "pais": "Colombia",
+      "tipo_suscripcion": "Estándar",
+      "genero": "Drama",
+      "sesiones": 79,
+      "minutos": 4805,
+      "suma_completado": 4218.3
+    },
+    {
+      "pais": "Colombia",
+      "tipo_suscripcion": "Estándar",
+      "genero": "Sci-Fi",
+      "sesiones": 75,
+      "minutos": 4882,
+      "suma_completado": 3758.3
+    },
+    {
+      "pais": "Colombia",
+      "tipo_suscripcion": "Premium",
+      "genero": "Acción",
+      "sesiones": 36,
+      "minutos": 2004,
+      "suma_completado": 1656.7
+    },
+    {
+      "pais": "Colombia",
+      "tipo_suscripcion": "Premium",
+      "genero": "Comedia",
+      "sesiones": 38,
+      "minutos": 2143,
+      "suma_completado": 1893.7
+    },
+    {
+      "pais": "Colombia",
+      "tipo_suscripcion": "Premium",
+      "genero": "Documental",
+      "sesiones": 44,
+      "minutos": 3163,
+      "suma_completado": 2516.4
+    },
+    {
+      "pais": "Colombia",
+      "tipo_suscripcion": "Premium",
+      "genero": "Drama",
+      "sesiones": 44,
+      "minutos": 2773,
+      "suma_completado": 2397.1
+    },
+    {
+      "pais": "Colombia",
+      "tipo_suscripcion": "Premium",
+      "genero": "Sci-Fi",
+      "sesiones": 36,
+      "minutos": 2090,
+      "suma_completado": 2005.3
+    },
+    {
+      "pais": "México",
+      "tipo_suscripcion": "Básica",
+      "genero": "Acción",
+      "sesiones": 70,
+      "minutos": 4705,
+      "suma_completado": 3354.6
+    },
+    {
+      "pais": "México",
+      "tipo_suscripcion": "Básica",
+      "genero": "Comedia",
+      "sesiones": 53,
+      "minutos": 3378,
+      "suma_completado": 2683.6
+    },
+    {
+      "pais": "México",
+      "tipo_suscripcion": "Básica",
+      "genero": "Documental",
+      "sesiones": 66,
+      "minutos": 4036,
+      "suma_completado": 3562.2
+    },
+    {
+      "pais": "México",
+      "tipo_suscripcion": "Básica",
+      "genero": "Drama",
+      "sesiones": 68,
+      "minutos": 4570,
+      "suma_completado": 3612.0
+    },
+    {
+      "pais": "México",
+      "tipo_suscripcion": "Básica",
+      "genero": "Sci-Fi",
+      "sesiones": 55,
+      "minutos": 3774,
+      "suma_completado": 2744.9
+    },
+    {
+      "pais": "México",
+      "tipo_suscripcion": "Estándar",
+      "genero": "Acción",
+      "sesiones": 112,
+      "minutos": 7222,
+      "suma_completado": 5765.6
+    },
+    {
+      "pais": "México",
+      "tipo_suscripcion": "Estándar",
+      "genero": "Comedia",
+      "sesiones": 69,
+      "minutos": 4304,
+      "suma_completado": 3883.5
+    },
+    {
+      "pais": "México",
+      "tipo_suscripcion": "Estándar",
+      "genero": "Documental",
+      "sesiones": 98,
+      "minutos": 5336,
+      "suma_completado": 5036.3
+    },
+    {
+      "pais": "México",
+      "tipo_suscripcion": "Estándar",
+      "genero": "Drama",
+      "sesiones": 106,
+      "minutos": 6392,
+      "suma_completado": 5531.5
+    },
+    {
+      "pais": "México",
+      "tipo_suscripcion": "Estándar",
+      "genero": "Sci-Fi",
+      "sesiones": 94,
+      "minutos": 6253,
+      "suma_completado": 4562.5
+    },
+    {
+      "pais": "México",
+      "tipo_suscripcion": "Premium",
+      "genero": "Acción",
+      "sesiones": 31,
+      "minutos": 1845,
+      "suma_completado": 1839.8
+    },
+    {
+      "pais": "México",
+      "tipo_suscripcion": "Premium",
+      "genero": "Comedia",
+      "sesiones": 24,
+      "minutos": 1465,
+      "suma_completado": 1182.2
+    },
+    {
+      "pais": "México",
+      "tipo_suscripcion": "Premium",
+      "genero": "Documental",
+      "sesiones": 22,
+      "minutos": 1355,
+      "suma_completado": 1015.3
+    },
+    {
+      "pais": "México",
+      "tipo_suscripcion": "Premium",
+      "genero": "Drama",
+      "sesiones": 31,
+      "minutos": 1765,
+      "suma_completado": 1588.1
+    },
+    {
+      "pais": "México",
+      "tipo_suscripcion": "Premium",
+      "genero": "Sci-Fi",
+      "sesiones": 22,
+      "minutos": 1500,
+      "suma_completado": 1131.3
+    },
+    {
+      "pais": "Perú",
+      "tipo_suscripcion": "Básica",
+      "genero": "Acción",
+      "sesiones": 111,
+      "minutos": 6760,
+      "suma_completado": 6271.0
+    },
+    {
+      "pais": "Perú",
+      "tipo_suscripcion": "Básica",
+      "genero": "Comedia",
+      "sesiones": 78,
+      "minutos": 5204,
+      "suma_completado": 4139.0
+    },
+    {
+      "pais": "Perú",
+      "tipo_suscripcion": "Básica",
+      "genero": "Documental",
+      "sesiones": 93,
+      "minutos": 5967,
+      "suma_completado": 4826.7
+    },
+    {
+      "pais": "Perú",
+      "tipo_suscripcion": "Básica",
+      "genero": "Drama",
+      "sesiones": 102,
+      "minutos": 6213,
+      "suma_completado": 5438.5
+    },
+    {
+      "pais": "Perú",
+      "tipo_suscripcion": "Básica",
+      "genero": "Sci-Fi",
+      "sesiones": 80,
+      "minutos": 5095,
+      "suma_completado": 3964.0
+    },
+    {
+      "pais": "Perú",
+      "tipo_suscripcion": "Estándar",
+      "genero": "Acción",
+      "sesiones": 79,
+      "minutos": 5192,
+      "suma_completado": 4221.4
+    },
+    {
+      "pais": "Perú",
+      "tipo_suscripcion": "Estándar",
+      "genero": "Comedia",
+      "sesiones": 56,
+      "minutos": 3825,
+      "suma_completado": 3037.4
+    },
+    {
+      "pais": "Perú",
+      "tipo_suscripcion": "Estándar",
+      "genero": "Documental",
+      "sesiones": 76,
+      "minutos": 5139,
+      "suma_completado": 3849.7
+    },
+    {
+      "pais": "Perú",
+      "tipo_suscripcion": "Estándar",
+      "genero": "Drama",
+      "sesiones": 86,
+      "minutos": 5874,
+      "suma_completado": 4632.8
+    },
+    {
+      "pais": "Perú",
+      "tipo_suscripcion": "Estándar",
+      "genero": "Sci-Fi",
+      "sesiones": 86,
+      "minutos": 5320,
+      "suma_completado": 4519.1
+    },
+    {
+      "pais": "Perú",
+      "tipo_suscripcion": "Premium",
+      "genero": "Acción",
+      "sesiones": 47,
+      "minutos": 3227,
+      "suma_completado": 2661.0
+    },
+    {
+      "pais": "Perú",
+      "tipo_suscripcion": "Premium",
+      "genero": "Comedia",
+      "sesiones": 41,
+      "minutos": 2640,
+      "suma_completado": 2521.1
+    },
+    {
+      "pais": "Perú",
+      "tipo_suscripcion": "Premium",
+      "genero": "Documental",
+      "sesiones": 32,
+      "minutos": 1765,
+      "suma_completado": 1598.9
+    },
+    {
+      "pais": "Perú",
+      "tipo_suscripcion": "Premium",
+      "genero": "Drama",
+      "sesiones": 36,
+      "minutos": 1797,
+      "suma_completado": 2013.7
+    },
+    {
+      "pais": "Perú",
+      "tipo_suscripcion": "Premium",
+      "genero": "Sci-Fi",
+      "sesiones": 43,
+      "minutos": 2747,
+      "suma_completado": 2131.4
+    }
+  ],
+  "dispositivos": [
+    {
+      "pais": "Argentina",
+      "tipo_suscripcion": "Básica",
+      "dispositivo": "Móvil (App)",
+      "sesiones": 182,
+      "con_buffer": 67,
+      "suma_completado": 9339.4
+    },
+    {
+      "pais": "Argentina",
+      "tipo_suscripcion": "Básica",
+      "dispositivo": "Smart TV",
+      "sesiones": 127,
+      "con_buffer": 54,
+      "suma_completado": 6423.3
+    },
+    {
+      "pais": "Argentina",
+      "tipo_suscripcion": "Básica",
+      "dispositivo": "Tablet",
+      "sesiones": 38,
+      "con_buffer": 19,
+      "suma_completado": 1988.3
+    },
+    {
+      "pais": "Argentina",
+      "tipo_suscripcion": "Básica",
+      "dispositivo": "Web / PC",
+      "sesiones": 65,
+      "con_buffer": 28,
+      "suma_completado": 3488.2
+    },
+    {
+      "pais": "Argentina",
+      "tipo_suscripcion": "Estándar",
+      "dispositivo": "Móvil (App)",
+      "sesiones": 192,
+      "con_buffer": 82,
+      "suma_completado": 10395.4
+    },
+    {
+      "pais": "Argentina",
+      "tipo_suscripcion": "Estándar",
+      "dispositivo": "Smart TV",
+      "sesiones": 115,
+      "con_buffer": 46,
+      "suma_completado": 6044.1
+    },
+    {
+      "pais": "Argentina",
+      "tipo_suscripcion": "Estándar",
+      "dispositivo": "Tablet",
+      "sesiones": 49,
+      "con_buffer": 15,
+      "suma_completado": 2466.8
+    },
+    {
+      "pais": "Argentina",
+      "tipo_suscripcion": "Estándar",
+      "dispositivo": "Web / PC",
+      "sesiones": 68,
+      "con_buffer": 22,
+      "suma_completado": 3748.4
+    },
+    {
+      "pais": "Argentina",
+      "tipo_suscripcion": "Premium",
+      "dispositivo": "Móvil (App)",
+      "sesiones": 85,
+      "con_buffer": 34,
+      "suma_completado": 4345.7
+    },
+    {
+      "pais": "Argentina",
+      "tipo_suscripcion": "Premium",
+      "dispositivo": "Smart TV",
+      "sesiones": 54,
+      "con_buffer": 21,
+      "suma_completado": 3227.5
+    },
+    {
+      "pais": "Argentina",
+      "tipo_suscripcion": "Premium",
+      "dispositivo": "Tablet",
+      "sesiones": 24,
+      "con_buffer": 11,
+      "suma_completado": 951.7
+    },
+    {
+      "pais": "Argentina",
+      "tipo_suscripcion": "Premium",
+      "dispositivo": "Web / PC",
+      "sesiones": 28,
+      "con_buffer": 7,
+      "suma_completado": 1574.1
+    },
+    {
+      "pais": "Chile",
+      "tipo_suscripcion": "Básica",
+      "dispositivo": "Móvil (App)",
+      "sesiones": 146,
+      "con_buffer": 64,
+      "suma_completado": 7720.2
+    },
+    {
+      "pais": "Chile",
+      "tipo_suscripcion": "Básica",
+      "dispositivo": "Smart TV",
+      "sesiones": 99,
+      "con_buffer": 38,
+      "suma_completado": 5025.8
+    },
+    {
+      "pais": "Chile",
+      "tipo_suscripcion": "Básica",
+      "dispositivo": "Tablet",
+      "sesiones": 29,
+      "con_buffer": 13,
+      "suma_completado": 1361.2
+    },
+    {
+      "pais": "Chile",
+      "tipo_suscripcion": "Básica",
+      "dispositivo": "Web / PC",
+      "sesiones": 51,
+      "con_buffer": 15,
+      "suma_completado": 3118.1
+    },
+    {
+      "pais": "Chile",
+      "tipo_suscripcion": "Estándar",
+      "dispositivo": "Móvil (App)",
+      "sesiones": 167,
+      "con_buffer": 74,
+      "suma_completado": 8931.3
+    },
+    {
+      "pais": "Chile",
+      "tipo_suscripcion": "Estándar",
+      "dispositivo": "Smart TV",
+      "sesiones": 140,
+      "con_buffer": 69,
+      "suma_completado": 7963.1
+    },
+    {
+      "pais": "Chile",
+      "tipo_suscripcion": "Estándar",
+      "dispositivo": "Tablet",
+      "sesiones": 54,
+      "con_buffer": 23,
+      "suma_completado": 3123.6
+    },
+    {
+      "pais": "Chile",
+      "tipo_suscripcion": "Estándar",
+      "dispositivo": "Web / PC",
+      "sesiones": 88,
+      "con_buffer": 42,
+      "suma_completado": 4054.6
+    },
+    {
+      "pais": "Chile",
+      "tipo_suscripcion": "Premium",
+      "dispositivo": "Móvil (App)",
+      "sesiones": 111,
+      "con_buffer": 40,
+      "suma_completado": 5571.6
+    },
+    {
+      "pais": "Chile",
+      "tipo_suscripcion": "Premium",
+      "dispositivo": "Smart TV",
+      "sesiones": 80,
+      "con_buffer": 28,
+      "suma_completado": 4280.9
+    },
+    {
+      "pais": "Chile",
+      "tipo_suscripcion": "Premium",
+      "dispositivo": "Tablet",
+      "sesiones": 31,
+      "con_buffer": 11,
+      "suma_completado": 1652.3
+    },
+    {
+      "pais": "Chile",
+      "tipo_suscripcion": "Premium",
+      "dispositivo": "Web / PC",
+      "sesiones": 24,
+      "con_buffer": 9,
+      "suma_completado": 1410.7
+    },
+    {
+      "pais": "Colombia",
+      "tipo_suscripcion": "Básica",
+      "dispositivo": "Móvil (App)",
+      "sesiones": 175,
+      "con_buffer": 67,
+      "suma_completado": 9067.2
+    },
+    {
+      "pais": "Colombia",
+      "tipo_suscripcion": "Básica",
+      "dispositivo": "Smart TV",
+      "sesiones": 144,
+      "con_buffer": 67,
+      "suma_completado": 7917.9
+    },
+    {
+      "pais": "Colombia",
+      "tipo_suscripcion": "Básica",
+      "dispositivo": "Tablet",
+      "sesiones": 48,
+      "con_buffer": 18,
+      "suma_completado": 2465.9
+    },
+    {
+      "pais": "Colombia",
+      "tipo_suscripcion": "Básica",
+      "dispositivo": "Web / PC",
+      "sesiones": 54,
+      "con_buffer": 21,
+      "suma_completado": 2882.3
+    },
+    {
+      "pais": "Colombia",
+      "tipo_suscripcion": "Estándar",
+      "dispositivo": "Móvil (App)",
+      "sesiones": 174,
+      "con_buffer": 75,
+      "suma_completado": 8831.2
+    },
+    {
+      "pais": "Colombia",
+      "tipo_suscripcion": "Estándar",
+      "dispositivo": "Smart TV",
+      "sesiones": 120,
+      "con_buffer": 54,
+      "suma_completado": 6062.6
+    },
+    {
+      "pais": "Colombia",
+      "tipo_suscripcion": "Estándar",
+      "dispositivo": "Tablet",
+      "sesiones": 30,
+      "con_buffer": 13,
+      "suma_completado": 1662.6
+    },
+    {
+      "pais": "Colombia",
+      "tipo_suscripcion": "Estándar",
+      "dispositivo": "Web / PC",
+      "sesiones": 43,
+      "con_buffer": 12,
+      "suma_completado": 2139.0
+    },
+    {
+      "pais": "Colombia",
+      "tipo_suscripcion": "Premium",
+      "dispositivo": "Móvil (App)",
+      "sesiones": 78,
+      "con_buffer": 35,
+      "suma_completado": 3904.6
+    },
+    {
+      "pais": "Colombia",
+      "tipo_suscripcion": "Premium",
+      "dispositivo": "Smart TV",
+      "sesiones": 67,
+      "con_buffer": 22,
+      "suma_completado": 3620.1
+    },
+    {
+      "pais": "Colombia",
+      "tipo_suscripcion": "Premium",
+      "dispositivo": "Tablet",
+      "sesiones": 23,
+      "con_buffer": 12,
+      "suma_completado": 1216.8
+    },
+    {
+      "pais": "Colombia",
+      "tipo_suscripcion": "Premium",
+      "dispositivo": "Web / PC",
+      "sesiones": 30,
+      "con_buffer": 11,
+      "suma_completado": 1727.7
+    },
+    {
+      "pais": "México",
+      "tipo_suscripcion": "Básica",
+      "dispositivo": "Móvil (App)",
+      "sesiones": 135,
+      "con_buffer": 58,
+      "suma_completado": 6979.9
+    },
+    {
+      "pais": "México",
+      "tipo_suscripcion": "Básica",
+      "dispositivo": "Smart TV",
+      "sesiones": 87,
+      "con_buffer": 34,
+      "suma_completado": 4266.7
+    },
+    {
+      "pais": "México",
+      "tipo_suscripcion": "Básica",
+      "dispositivo": "Tablet",
+      "sesiones": 33,
+      "con_buffer": 12,
+      "suma_completado": 1886.9
+    },
+    {
+      "pais": "México",
+      "tipo_suscripcion": "Básica",
+      "dispositivo": "Web / PC",
+      "sesiones": 57,
+      "con_buffer": 27,
+      "suma_completado": 2823.8
+    },
+    {
+      "pais": "México",
+      "tipo_suscripcion": "Estándar",
+      "dispositivo": "Móvil (App)",
+      "sesiones": 201,
+      "con_buffer": 81,
+      "suma_completado": 10861.9
+    },
+    {
+      "pais": "México",
+      "tipo_suscripcion": "Estándar",
+      "dispositivo": "Smart TV",
+      "sesiones": 142,
+      "con_buffer": 47,
+      "suma_completado": 6854.5
+    },
+    {
+      "pais": "México",
+      "tipo_suscripcion": "Estándar",
+      "dispositivo": "Tablet",
+      "sesiones": 57,
+      "con_buffer": 24,
+      "suma_completado": 2983.5
+    },
+    {
+      "pais": "México",
+      "tipo_suscripcion": "Estándar",
+      "dispositivo": "Web / PC",
+      "sesiones": 79,
+      "con_buffer": 25,
+      "suma_completado": 4079.5
+    },
+    {
+      "pais": "México",
+      "tipo_suscripcion": "Premium",
+      "dispositivo": "Móvil (App)",
+      "sesiones": 56,
+      "con_buffer": 23,
+      "suma_completado": 2827.6
+    },
+    {
+      "pais": "México",
+      "tipo_suscripcion": "Premium",
+      "dispositivo": "Smart TV",
+      "sesiones": 42,
+      "con_buffer": 20,
+      "suma_completado": 2338.9
+    },
+    {
+      "pais": "México",
+      "tipo_suscripcion": "Premium",
+      "dispositivo": "Tablet",
+      "sesiones": 10,
+      "con_buffer": 5,
+      "suma_completado": 563.1999999999999
+    },
+    {
+      "pais": "México",
+      "tipo_suscripcion": "Premium",
+      "dispositivo": "Web / PC",
+      "sesiones": 22,
+      "con_buffer": 8,
+      "suma_completado": 1027.0
+    },
+    {
+      "pais": "Perú",
+      "tipo_suscripcion": "Básica",
+      "dispositivo": "Móvil (App)",
+      "sesiones": 190,
+      "con_buffer": 79,
+      "suma_completado": 10170.9
+    },
+    {
+      "pais": "Perú",
+      "tipo_suscripcion": "Básica",
+      "dispositivo": "Smart TV",
+      "sesiones": 153,
+      "con_buffer": 51,
+      "suma_completado": 8398.6
+    },
+    {
+      "pais": "Perú",
+      "tipo_suscripcion": "Básica",
+      "dispositivo": "Tablet",
+      "sesiones": 53,
+      "con_buffer": 15,
+      "suma_completado": 2771.1
+    },
+    {
+      "pais": "Perú",
+      "tipo_suscripcion": "Básica",
+      "dispositivo": "Web / PC",
+      "sesiones": 68,
+      "con_buffer": 30,
+      "suma_completado": 3298.6
+    },
+    {
+      "pais": "Perú",
+      "tipo_suscripcion": "Estándar",
+      "dispositivo": "Móvil (App)",
+      "sesiones": 176,
+      "con_buffer": 75,
+      "suma_completado": 9305.9
+    },
+    {
+      "pais": "Perú",
+      "tipo_suscripcion": "Estándar",
+      "dispositivo": "Smart TV",
+      "sesiones": 118,
+      "con_buffer": 51,
+      "suma_completado": 5934.5
+    },
+    {
+      "pais": "Perú",
+      "tipo_suscripcion": "Estándar",
+      "dispositivo": "Tablet",
+      "sesiones": 39,
+      "con_buffer": 13,
+      "suma_completado": 2263.2
+    },
+    {
+      "pais": "Perú",
+      "tipo_suscripcion": "Estándar",
+      "dispositivo": "Web / PC",
+      "sesiones": 50,
+      "con_buffer": 23,
+      "suma_completado": 2756.8
+    },
+    {
+      "pais": "Perú",
+      "tipo_suscripcion": "Premium",
+      "dispositivo": "Móvil (App)",
+      "sesiones": 92,
+      "con_buffer": 39,
+      "suma_completado": 4912.9
+    },
+    {
+      "pais": "Perú",
+      "tipo_suscripcion": "Premium",
+      "dispositivo": "Smart TV",
+      "sesiones": 56,
+      "con_buffer": 24,
+      "suma_completado": 3247.2
+    },
+    {
+      "pais": "Perú",
+      "tipo_suscripcion": "Premium",
+      "dispositivo": "Tablet",
+      "sesiones": 26,
+      "con_buffer": 10,
+      "suma_completado": 1399.6
+    },
+    {
+      "pais": "Perú",
+      "tipo_suscripcion": "Premium",
+      "dispositivo": "Web / PC",
+      "sesiones": 25,
+      "con_buffer": 10,
+      "suma_completado": 1366.4
+    }
+  ],
+  "valoraciones": [
+    {
+      "pais": "Argentina",
+      "tipo_suscripcion": "Básica",
+      "genero": "Acción",
+      "resenas": 35,
+      "suma_nota": 86,
+      "suma_csat": 101
+    },
+    {
+      "pais": "Argentina",
+      "tipo_suscripcion": "Básica",
+      "genero": "Comedia",
+      "resenas": 33,
+      "suma_nota": 101,
+      "suma_csat": 102
+    },
+    {
+      "pais": "Argentina",
+      "tipo_suscripcion": "Básica",
+      "genero": "Documental",
+      "resenas": 40,
+      "suma_nota": 111,
+      "suma_csat": 120
+    },
+    {
+      "pais": "Argentina",
+      "tipo_suscripcion": "Básica",
+      "genero": "Drama",
+      "resenas": 36,
+      "suma_nota": 107,
+      "suma_csat": 112
+    },
+    {
+      "pais": "Argentina",
+      "tipo_suscripcion": "Básica",
+      "genero": "Sci-Fi",
+      "resenas": 26,
+      "suma_nota": 76,
+      "suma_csat": 79
+    },
+    {
+      "pais": "Argentina",
+      "tipo_suscripcion": "Estándar",
+      "genero": "Acción",
+      "resenas": 44,
+      "suma_nota": 112,
+      "suma_csat": 115
+    },
+    {
+      "pais": "Argentina",
+      "tipo_suscripcion": "Estándar",
+      "genero": "Comedia",
+      "resenas": 33,
+      "suma_nota": 84,
+      "suma_csat": 113
+    },
+    {
+      "pais": "Argentina",
+      "tipo_suscripcion": "Estándar",
+      "genero": "Documental",
+      "resenas": 45,
+      "suma_nota": 134,
+      "suma_csat": 133
+    },
+    {
+      "pais": "Argentina",
+      "tipo_suscripcion": "Estándar",
+      "genero": "Drama",
+      "resenas": 37,
+      "suma_nota": 108,
+      "suma_csat": 103
+    },
+    {
+      "pais": "Argentina",
+      "tipo_suscripcion": "Estándar",
+      "genero": "Sci-Fi",
+      "resenas": 35,
+      "suma_nota": 104,
+      "suma_csat": 91
+    },
+    {
+      "pais": "Argentina",
+      "tipo_suscripcion": "Premium",
+      "genero": "Acción",
+      "resenas": 19,
+      "suma_nota": 67,
+      "suma_csat": 64
+    },
+    {
+      "pais": "Argentina",
+      "tipo_suscripcion": "Premium",
+      "genero": "Comedia",
+      "resenas": 13,
+      "suma_nota": 38,
+      "suma_csat": 43
+    },
+    {
+      "pais": "Argentina",
+      "tipo_suscripcion": "Premium",
+      "genero": "Documental",
+      "resenas": 11,
+      "suma_nota": 32,
+      "suma_csat": 32
+    },
+    {
+      "pais": "Argentina",
+      "tipo_suscripcion": "Premium",
+      "genero": "Drama",
+      "resenas": 8,
+      "suma_nota": 22,
+      "suma_csat": 23
+    },
+    {
+      "pais": "Argentina",
+      "tipo_suscripcion": "Premium",
+      "genero": "Sci-Fi",
+      "resenas": 19,
+      "suma_nota": 67,
+      "suma_csat": 49
+    },
+    {
+      "pais": "Chile",
+      "tipo_suscripcion": "Básica",
+      "genero": "Acción",
+      "resenas": 38,
+      "suma_nota": 89,
+      "suma_csat": 97
+    },
+    {
+      "pais": "Chile",
+      "tipo_suscripcion": "Básica",
+      "genero": "Comedia",
+      "resenas": 13,
+      "suma_nota": 30,
+      "suma_csat": 46
+    },
+    {
+      "pais": "Chile",
+      "tipo_suscripcion": "Básica",
+      "genero": "Documental",
+      "resenas": 23,
+      "suma_nota": 65,
+      "suma_csat": 75
+    },
+    {
+      "pais": "Chile",
+      "tipo_suscripcion": "Básica",
+      "genero": "Drama",
+      "resenas": 21,
+      "suma_nota": 57,
+      "suma_csat": 64
+    },
+    {
+      "pais": "Chile",
+      "tipo_suscripcion": "Básica",
+      "genero": "Sci-Fi",
+      "resenas": 24,
+      "suma_nota": 75,
+      "suma_csat": 66
+    },
+    {
+      "pais": "Chile",
+      "tipo_suscripcion": "Estándar",
+      "genero": "Acción",
+      "resenas": 49,
+      "suma_nota": 139,
+      "suma_csat": 146
+    },
+    {
+      "pais": "Chile",
+      "tipo_suscripcion": "Estándar",
+      "genero": "Comedia",
+      "resenas": 31,
+      "suma_nota": 100,
+      "suma_csat": 88
+    },
+    {
+      "pais": "Chile",
+      "tipo_suscripcion": "Estándar",
+      "genero": "Documental",
+      "resenas": 42,
+      "suma_nota": 121,
+      "suma_csat": 122
+    },
+    {
+      "pais": "Chile",
+      "tipo_suscripcion": "Estándar",
+      "genero": "Drama",
+      "resenas": 36,
+      "suma_nota": 116,
+      "suma_csat": 123
+    },
+    {
+      "pais": "Chile",
+      "tipo_suscripcion": "Estándar",
+      "genero": "Sci-Fi",
+      "resenas": 56,
+      "suma_nota": 159,
+      "suma_csat": 176
+    },
+    {
+      "pais": "Chile",
+      "tipo_suscripcion": "Premium",
+      "genero": "Acción",
+      "resenas": 30,
+      "suma_nota": 90,
+      "suma_csat": 105
+    },
+    {
+      "pais": "Chile",
+      "tipo_suscripcion": "Premium",
+      "genero": "Comedia",
+      "resenas": 14,
+      "suma_nota": 44,
+      "suma_csat": 39
+    },
+    {
+      "pais": "Chile",
+      "tipo_suscripcion": "Premium",
+      "genero": "Documental",
+      "resenas": 17,
+      "suma_nota": 42,
+      "suma_csat": 40
+    },
+    {
+      "pais": "Chile",
+      "tipo_suscripcion": "Premium",
+      "genero": "Drama",
+      "resenas": 26,
+      "suma_nota": 79,
+      "suma_csat": 94
+    },
+    {
+      "pais": "Chile",
+      "tipo_suscripcion": "Premium",
+      "genero": "Sci-Fi",
+      "resenas": 22,
+      "suma_nota": 65,
+      "suma_csat": 63
+    },
+    {
+      "pais": "Colombia",
+      "tipo_suscripcion": "Básica",
+      "genero": "Acción",
+      "resenas": 32,
+      "suma_nota": 112,
+      "suma_csat": 93
+    },
+    {
+      "pais": "Colombia",
+      "tipo_suscripcion": "Básica",
+      "genero": "Comedia",
+      "resenas": 30,
+      "suma_nota": 86,
+      "suma_csat": 89
+    },
+    {
+      "pais": "Colombia",
+      "tipo_suscripcion": "Básica",
+      "genero": "Documental",
+      "resenas": 29,
+      "suma_nota": 93,
+      "suma_csat": 89
+    },
+    {
+      "pais": "Colombia",
+      "tipo_suscripcion": "Básica",
+      "genero": "Drama",
+      "resenas": 33,
+      "suma_nota": 109,
+      "suma_csat": 107
+    },
+    {
+      "pais": "Colombia",
+      "tipo_suscripcion": "Básica",
+      "genero": "Sci-Fi",
+      "resenas": 40,
+      "suma_nota": 127,
+      "suma_csat": 133
+    },
+    {
+      "pais": "Colombia",
+      "tipo_suscripcion": "Estándar",
+      "genero": "Acción",
+      "resenas": 32,
+      "suma_nota": 84,
+      "suma_csat": 95
+    },
+    {
+      "pais": "Colombia",
+      "tipo_suscripcion": "Estándar",
+      "genero": "Comedia",
+      "resenas": 29,
+      "suma_nota": 86,
+      "suma_csat": 88
+    },
+    {
+      "pais": "Colombia",
+      "tipo_suscripcion": "Estándar",
+      "genero": "Documental",
+      "resenas": 29,
+      "suma_nota": 84,
+      "suma_csat": 94
+    },
+    {
+      "pais": "Colombia",
+      "tipo_suscripcion": "Estándar",
+      "genero": "Drama",
+      "resenas": 40,
+      "suma_nota": 104,
+      "suma_csat": 122
+    },
+    {
+      "pais": "Colombia",
+      "tipo_suscripcion": "Estándar",
+      "genero": "Sci-Fi",
+      "resenas": 21,
+      "suma_nota": 66,
+      "suma_csat": 63
+    },
+    {
+      "pais": "Colombia",
+      "tipo_suscripcion": "Premium",
+      "genero": "Acción",
+      "resenas": 13,
+      "suma_nota": 41,
+      "suma_csat": 46
+    },
+    {
+      "pais": "Colombia",
+      "tipo_suscripcion": "Premium",
+      "genero": "Comedia",
+      "resenas": 16,
+      "suma_nota": 45,
+      "suma_csat": 49
+    },
+    {
+      "pais": "Colombia",
+      "tipo_suscripcion": "Premium",
+      "genero": "Documental",
+      "resenas": 12,
+      "suma_nota": 35,
+      "suma_csat": 32
+    },
+    {
+      "pais": "Colombia",
+      "tipo_suscripcion": "Premium",
+      "genero": "Drama",
+      "resenas": 18,
+      "suma_nota": 44,
+      "suma_csat": 60
+    },
+    {
+      "pais": "Colombia",
+      "tipo_suscripcion": "Premium",
+      "genero": "Sci-Fi",
+      "resenas": 6,
+      "suma_nota": 20,
+      "suma_csat": 19
+    },
+    {
+      "pais": "México",
+      "tipo_suscripcion": "Básica",
+      "genero": "Acción",
+      "resenas": 21,
+      "suma_nota": 64,
+      "suma_csat": 59
+    },
+    {
+      "pais": "México",
+      "tipo_suscripcion": "Básica",
+      "genero": "Comedia",
+      "resenas": 19,
+      "suma_nota": 63,
+      "suma_csat": 52
+    },
+    {
+      "pais": "México",
+      "tipo_suscripcion": "Básica",
+      "genero": "Documental",
+      "resenas": 22,
+      "suma_nota": 59,
+      "suma_csat": 67
+    },
+    {
+      "pais": "México",
+      "tipo_suscripcion": "Básica",
+      "genero": "Drama",
+      "resenas": 29,
+      "suma_nota": 83,
+      "suma_csat": 92
+    },
+    {
+      "pais": "México",
+      "tipo_suscripcion": "Básica",
+      "genero": "Sci-Fi",
+      "resenas": 20,
+      "suma_nota": 63,
+      "suma_csat": 60
+    },
+    {
+      "pais": "México",
+      "tipo_suscripcion": "Estándar",
+      "genero": "Acción",
+      "resenas": 38,
+      "suma_nota": 108,
+      "suma_csat": 103
+    },
+    {
+      "pais": "México",
+      "tipo_suscripcion": "Estándar",
+      "genero": "Comedia",
+      "resenas": 32,
+      "suma_nota": 92,
+      "suma_csat": 105
+    },
+    {
+      "pais": "México",
+      "tipo_suscripcion": "Estándar",
+      "genero": "Documental",
+      "resenas": 34,
+      "suma_nota": 93,
+      "suma_csat": 101
+    },
+    {
+      "pais": "México",
+      "tipo_suscripcion": "Estándar",
+      "genero": "Drama",
+      "resenas": 31,
+      "suma_nota": 90,
+      "suma_csat": 99
+    },
+    {
+      "pais": "México",
+      "tipo_suscripcion": "Estándar",
+      "genero": "Sci-Fi",
+      "resenas": 37,
+      "suma_nota": 116,
+      "suma_csat": 116
+    },
+    {
+      "pais": "México",
+      "tipo_suscripcion": "Premium",
+      "genero": "Acción",
+      "resenas": 14,
+      "suma_nota": 30,
+      "suma_csat": 38
+    },
+    {
+      "pais": "México",
+      "tipo_suscripcion": "Premium",
+      "genero": "Comedia",
+      "resenas": 15,
+      "suma_nota": 53,
+      "suma_csat": 51
+    },
+    {
+      "pais": "México",
+      "tipo_suscripcion": "Premium",
+      "genero": "Documental",
+      "resenas": 12,
+      "suma_nota": 34,
+      "suma_csat": 30
+    },
+    {
+      "pais": "México",
+      "tipo_suscripcion": "Premium",
+      "genero": "Drama",
+      "resenas": 14,
+      "suma_nota": 37,
+      "suma_csat": 38
+    },
+    {
+      "pais": "México",
+      "tipo_suscripcion": "Premium",
+      "genero": "Sci-Fi",
+      "resenas": 11,
+      "suma_nota": 41,
+      "suma_csat": 40
+    },
+    {
+      "pais": "Perú",
+      "tipo_suscripcion": "Básica",
+      "genero": "Acción",
+      "resenas": 38,
+      "suma_nota": 129,
+      "suma_csat": 129
+    },
+    {
+      "pais": "Perú",
+      "tipo_suscripcion": "Básica",
+      "genero": "Comedia",
+      "resenas": 37,
+      "suma_nota": 102,
+      "suma_csat": 118
+    },
+    {
+      "pais": "Perú",
+      "tipo_suscripcion": "Básica",
+      "genero": "Documental",
+      "resenas": 29,
+      "suma_nota": 99,
+      "suma_csat": 76
+    },
+    {
+      "pais": "Perú",
+      "tipo_suscripcion": "Básica",
+      "genero": "Drama",
+      "resenas": 37,
+      "suma_nota": 119,
+      "suma_csat": 112
+    },
+    {
+      "pais": "Perú",
+      "tipo_suscripcion": "Básica",
+      "genero": "Sci-Fi",
+      "resenas": 42,
+      "suma_nota": 130,
+      "suma_csat": 128
+    },
+    {
+      "pais": "Perú",
+      "tipo_suscripcion": "Estándar",
+      "genero": "Acción",
+      "resenas": 27,
+      "suma_nota": 76,
+      "suma_csat": 76
+    },
+    {
+      "pais": "Perú",
+      "tipo_suscripcion": "Estándar",
+      "genero": "Comedia",
+      "resenas": 22,
+      "suma_nota": 64,
+      "suma_csat": 72
+    },
+    {
+      "pais": "Perú",
+      "tipo_suscripcion": "Estándar",
+      "genero": "Documental",
+      "resenas": 19,
+      "suma_nota": 55,
+      "suma_csat": 55
+    },
+    {
+      "pais": "Perú",
+      "tipo_suscripcion": "Estándar",
+      "genero": "Drama",
+      "resenas": 23,
+      "suma_nota": 72,
+      "suma_csat": 80
+    },
+    {
+      "pais": "Perú",
+      "tipo_suscripcion": "Estándar",
+      "genero": "Sci-Fi",
+      "resenas": 31,
+      "suma_nota": 85,
+      "suma_csat": 100
+    },
+    {
+      "pais": "Perú",
+      "tipo_suscripcion": "Premium",
+      "genero": "Acción",
+      "resenas": 21,
+      "suma_nota": 75,
+      "suma_csat": 58
+    },
+    {
+      "pais": "Perú",
+      "tipo_suscripcion": "Premium",
+      "genero": "Comedia",
+      "resenas": 14,
+      "suma_nota": 47,
+      "suma_csat": 39
+    },
+    {
+      "pais": "Perú",
+      "tipo_suscripcion": "Premium",
+      "genero": "Documental",
+      "resenas": 14,
+      "suma_nota": 44,
+      "suma_csat": 44
+    },
+    {
+      "pais": "Perú",
+      "tipo_suscripcion": "Premium",
+      "genero": "Drama",
+      "resenas": 21,
+      "suma_nota": 62,
+      "suma_csat": 62
+    },
+    {
+      "pais": "Perú",
+      "tipo_suscripcion": "Premium",
+      "genero": "Sci-Fi",
+      "resenas": 20,
+      "suma_nota": 59,
+      "suma_csat": 66
+    }
+  ],
+  "titulos": 100
+}

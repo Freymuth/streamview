@@ -1,6 +1,6 @@
 # Evaluación crítica de la solución (EA3)
 
-> **Criterios.** La evaluación sigue los indicadores de la pauta EP6: fortalezas con evidencia, limitaciones, sesgos y riesgos con mitigación, mejoras priorizadas, recomendaciones justificadas e impacto esperado. La guía 3.1.1 aporta el criterio de que el EDA y la calidad de datos van antes del dashboard (mejora M1).
+> **Criterios EFT.** IE11 evalúa las fortalezas, limitaciones y oportunidades de mejora. IE12 evalúa el vínculo entre la solución y la toma de decisiones. La guía 3.1.1 aporta el criterio de que el EDA y la calidad de datos van antes del dashboard.
 
 ## 1. Fortalezas
 
@@ -31,7 +31,7 @@
 
 | Tipo | Descripción y evidencia | Riesgo para la decisión | Mitigación |
 |---|---|---|---|
-| Alcance | Solo datos de catálogo: sin usuarios, reproducciones, suscripciones ni dispositivos | Responder retención o engagement sin datos que lo sustenten | Declararlo; solicitar esas tablas (mejora prioridad 1) |
+| Retención | EP1 contiene estado de cuenta, plan y sesiones sin fecha de evento | Confundir la proporción en baja con una tasa mensual | Informar el estado del extracto y solicitar fechas para calcular cohortes |
 | Cobertura financiera | Solo 22% de las películas tiene finanzas y son las más conocidas (mediana de 1.007 votos vs. 101) | Generalizar el ROI a todo el catálogo | Mostrar siempre la cobertura; no extrapolar a series ni a títulos pequeños |
 | Selección en la calificación | 64% de los títulos tiene ≥ 10 votos; en series solo 38% | Que «series mejor evaluadas» refleje solo las series conocidas | Mostrar cobertura junto a cada nota; comparar dentro de cada tipo |
 | Composición | Japón y Corea del Sur tienen 60%-65% de series, que puntúan más (7,29 vs. 6,35) | Atribuir al país un efecto del tipo de contenido | Comparar dentro de cada tipo (películas 6,90 y 6,82 vs. 6,26 de EE. UU.) |
@@ -45,7 +45,7 @@ Criterio: impacto sobre la decisión frente al esfuerzo. Es un juicio del equipo
 
 | Prio. | Mejora | Impacto | Esfuerzo | Viabilidad |
 |---|---|---|---|---|
-| 1 | Solicitar usuarios, reproducciones, suscripciones, clasificación etaria y cobertura financiera | Alto | Medio (depende del proveedor) | Viable como requerimiento formal |
+| 1 | Solicitar fechas de reproducción, fechas de baja e historial de planes | Alto | Medio (depende del proveedor) | Permite medir retención por cohorte |
 | 2 | Pruebas automatizadas de limpieza y KPI | Alto | Bajo | Evita repetir cifras distintas entre documentos |
 | 3 | Prueba de usabilidad con 3 a 5 usuarios | Alto | Bajo | Aún no hay evidencia de uso real |
 | 4 | Desplegar el dashboard en la web | Medio | Bajo | El código ya corre en Streamlit |

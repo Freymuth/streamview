@@ -25,6 +25,17 @@ streamlit run dashboard/app.py
 | Fortalezas con evidencia verificable | Informe 9.1; presentación diap. 7 |
 | Atributos visuales y criterios de representación | Informe 6.1; presentación diap. 4 |
 | Presentación rehecha con los apartados de la pauta (11 diapositivas para 10 minutos) | `docs/StreamView_Presentacion_EA3.pptx` |
-| Fuentes de datos y alcance declarado (sin usuarios, reproducciones ni dispositivos) | Informe sección 4; presentación diap. 2 |
+| Alcance del catálogo declarado en EA3 | En la EFT se amplía con las tablas académicas de la EP1 |
 | **Corrección de contenido:** la ventaja de Japón y Corea del Sur se compara dentro de cada tipo, porque la nota agregada por país mezcla películas y series | Informe R2 y 9.3; presentación; `conclusiones_recomendaciones.md` |
 | Se quitó una nota interna sobre el documento 3.3.1 que había quedado dentro del informe | Informe sección 9 |
+
+## Mejoras para la EFT
+
+| Brecha observada en la revisión | Cambio comprobable |
+|---|---|
+| El catálogo cubría adquisiciones y finanzas | Vista Comportamiento con datos agregados de las cuatro tablas EP1 |
+| Hacía falta un producto autónomo para difusión | Infografía de una página con contexto, hallazgos y acción |
+| El informe y el tablero aplicaban cortes distintos al presupuesto | Corte por percentil 25 sobre la muestra financiera. Con piso de USD 10.000 y ROI ≥ 3 se obtienen 332 películas |
+| La exportación dependía de rutas del entorno original | Fuentes incluidas con ReportLab y dependencia de PowerPoint declarada en npm |
+
+Estas mejoras se vinculan a la pauta EFT y a la revisión de los entregables. Para atribuir un cambio a un comentario del docente se requiere el registro original de esa devolución.

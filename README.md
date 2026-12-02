@@ -1,4 +1,4 @@
-# StreamView Analytics — Visual Analytics del catálogo audiovisual (EA1 + EA2 + EA3)
+# StreamView Analytics — Evaluación Final Transversal
 
 Proyecto académico de Visualización de Datos (ADY1104, Duoc UC) — caso semestral StreamView Analytics.
 
@@ -8,13 +8,16 @@ Proyecto académico de Visualización de Datos (ADY1104, Duoc UC) — caso semes
 | **EA2** | **Dashboards interactivos (Ejecutivo y Analítico) + integración Python / D3 / Power BI** | ✅ este repositorio |
 | **EA3** | **Informe ejecutivo PDF, evaluación crítica, mejoras, resumen ejecutivo y presentación** | ✅ [`docs/Informe_Ejecutivo_StreamView_EA3.pdf`](docs/Informe_Ejecutivo_StreamView_EA3.pdf) |
 
-## EA3 — Entregables
+## Entregables de la EFT
 
 | Entregable | Archivo |
 |---|---|
-| Informe ejecutivo (PDF) | `docs/Informe_Ejecutivo_StreamView_EA3.pdf` |
-| Resumen ejecutivo (PDF) | `docs/Resumen_Ejecutivo_StreamView_EA3.pdf` |
-| Presentación de la defensa (PowerPoint, 11 diapositivas) | `docs/StreamView_Presentacion_EA3.pptx` |
+| Informe ejecutivo | [PDF del informe](docs/Informe_Ejecutivo_StreamView_EA3.pdf) |
+| Resumen ejecutivo | [PDF del resumen](docs/Resumen_Ejecutivo_StreamView_EA3.pdf) |
+| Presentación de la defensa | [PowerPoint EFT](docs/StreamView_Presentacion_EA3.pptx) |
+| Infografía para el Directorio | [PDF de comportamiento](docs/Infografia_Comportamiento_StreamView_EFT.pdf) |
+| Dashboard de comportamiento | [Vista de usuarios](dashboard/pages/4_Comportamiento.py) |
+| Fuentes, métricas y matriz de la pauta | [Guía de la EFT](docs/entrega_eft.md) |
 | Evaluación crítica | [`docs/evaluacion_critica.md`](docs/evaluacion_critica.md) |
 | Mejoras implementadas (antes → después) | [`docs/mejoras_ea3.md`](docs/mejoras_ea3.md) |
 | Conclusiones y recomendaciones | [`docs/conclusiones_recomendaciones.md`](docs/conclusiones_recomendaciones.md) |
@@ -22,7 +25,17 @@ Proyecto académico de Visualización de Datos (ADY1104, Duoc UC) — caso semes
 | Notebook del análisis | `notebooks/01_analisis_completo.ipynb` |
 | Capturas de los dashboards | `images/dashboard/` |
 
-Los PDF se regeneran con `python src/export/build_informe.py`.
+Desde la raíz del proyecto, con las dependencias de Python instaladas:
+
+```bash
+python src/export/build_informe.py
+npm ci
+npm run presentacion
+```
+
+El tablero de **Comportamiento** funciona con los agregados de EP1 incluidos en el repositorio. Usa los filtros de país y plan para explorar el estado de cuenta, el consumo por género y la experiencia por dispositivo.
+
+La presentación histórica de [EA2](presentacion/StreamView_Analytics_Presentation.pdf) queda como evidencia del semestre.
 
 ## EA2 — Qué incluye
 
@@ -50,7 +63,7 @@ pip install -r requirements.txt
 
 ```bash
 python src/data/clean_data.py                 # genera data/processed/ y reports/data_quality/
-streamlit run dashboard/app.py                # dashboards Ejecutivo, Analítico y Calidad/EDA
+streamlit run dashboard/app.py                # Ejecutivo, Analítico, Calidad/EDA y Comportamiento
 python dash_app/app.py                        # dashboard financiero en Dash (http://127.0.0.1:8050)
 python src/export/build_d3.py                 # d3/treemap_generos.html
 python src/export/export_powerbi.py           # powerbi/data/*.csv

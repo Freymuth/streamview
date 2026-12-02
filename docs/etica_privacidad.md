@@ -5,7 +5,10 @@
 Los datasets utilizados corresponden a un extracto anonimizado y consolidado
 del catálogo corporativo de StreamView Analytics, entregado con fines
 académicos. No contienen datos personales de usuarios ni de suscriptores: la
-información es a nivel de título (película o serie), no de persona.
+información del catálogo es a nivel de título. Para la EFT se usaron además las
+tablas académicas de EP1. El repositorio público incluye sus agregados por país,
+plan, género o dispositivo. Los CSV de origen, identificadores, edades y
+registros individuales se conservan fuera de GitHub.
 
 ## Riesgos de interpretación
 

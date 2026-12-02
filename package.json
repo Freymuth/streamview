@@ -1,0 +1,11 @@
+{
+  "name": "streamview-analytics",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "presentacion": "node src/export/build_presentacion.js"
+  },
+  "dependencies": {
+    "pptxgenjs": "4.0.1"
+  }
+}

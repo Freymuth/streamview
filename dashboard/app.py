@@ -20,7 +20,7 @@ st.set_page_config(page_title="StreamView Analytics", page_icon="🎬", layout="
 catalogo, financiero = u.cargar_datos()
 
 st.title("🎬 StreamView Analytics")
-st.subheader("Visual Analytics para decisiones estratégicas sobre el catálogo audiovisual")
+st.subheader("Visual Analytics para decisiones sobre catálogo, audiencia y experiencia")
 
 c1, c2, c3, c4 = st.columns(4)
 c1.metric("Títulos en el catálogo", u.n(len(catalogo)))
@@ -48,12 +48,15 @@ with col2:
     st.page_link("pages/2_Analitico.py", label="Abrir dashboard analítico", icon="➡️")
 
 st.divider()
-st.markdown("### 🧪 Calidad de datos y EDA")
-st.write(
-    "**Audiencia:** Data & Analytics y cualquier área que quiera saber qué tan confiable es un indicador.  \n"
-    "**Para qué:** ver datos faltantes, distribuciones, correlaciones y valores atípicos antes de decidir."
-)
-st.page_link("pages/3_Calidad_y_EDA.py", label="Abrir calidad de datos y EDA", icon="➡️")
+col3, col4 = st.columns(2)
+with col3:
+    st.markdown("### 🧪 Calidad de datos y EDA")
+    st.write("**Audiencia:** Data & Analytics. Ver faltantes, distribuciones y valores atípicos.")
+    st.page_link("pages/3_Calidad_y_EDA.py", label="Abrir calidad de datos y EDA", icon="➡️")
+with col4:
+    st.markdown("### Comportamiento de usuarios")
+    st.write("**Audiencia:** Producto, Marketing y Soporte. Explorar bajas, consumo y experiencia.")
+    st.page_link("pages/4_Comportamiento.py", label="Abrir comportamiento de usuarios", icon="➡️")
 
 st.divider()
 with st.expander("Cómo leer estos dashboards (reglas de negocio del caso)", expanded=True):
