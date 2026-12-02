@@ -2,6 +2,8 @@
 
 Christopher Freymuth y Fernando Carter · ADY1104 · Duoc UC · 2026
 
+Docente: Viviana Soledad Poblete López
+
 ## Datos y reproducibilidad
 
 | Fuente | Unidad y variables | Cómo se usa |

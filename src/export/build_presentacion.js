@@ -7,6 +7,7 @@ const fmt = (valor, dec = 0) => valor.toLocaleString("es-CL", {
   minimumFractionDigits: dec, maximumFractionDigits: dec,
 });
 const equipo = "Christopher Freymuth y Fernando Carter";
+const docente = "Viviana Soledad Poblete López";
 const cuentas = suma(datos.cuentas, "cuentas");
 const sesiones = suma(datos.consumo, "sesiones");
 const bajas = suma(datos.cuentas, "bajas") / cuentas * 100;
@@ -45,6 +46,7 @@ s.addText("StreamView Analytics", { x: 0.6, y: 1.55, w: 8.8, h: 0.9, fontSize: 4
 s.addText("Catálogo, comportamiento y experiencia de reproducción", { x: 0.6, y: 2.5, w: 8.8, h: 0.7, fontSize: 19, color: "BFDBFE", isTextBox: true, margin: 0 });
 s.addText("ADY1104 · Evaluación Final Transversal · Duoc UC", { x: 0.6, y: 3.4, w: 8.8, h: 0.35, fontSize: 14, color: "94A3B8", isTextBox: true, margin: 0 });
 s.addText(equipo, { x: 0.6, y: 3.8, w: 8.8, h: 0.35, fontSize: 14, color: "94A3B8", isTextBox: true, margin: 0 });
+s.addText("Docente: " + docente, { x: 0.6, y: 4.2, w: 8.8, h: 0.35, fontSize: 14, color: "94A3B8", isTextBox: true, margin: 0 });
 s.addNotes("[0:15] Presentar al equipo y el objetivo de la EFT. Las preguntas de la defensa son cruzadas.");
 
 // 2 PROBLEMA
