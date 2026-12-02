@@ -109,6 +109,7 @@ f = lambda x, d=1: f"{x:,.{d}f}".replace(",", "X").replace(".", ",").replace("X"
 n = lambda x: f"{int(x):,}".replace(",", ".")
 IM = "images/eda/"; DB = "images/dashboard/"
 equipo = "Christopher Freymuth y Fernando Carter"
+docente = "Viviana Soledad Poblete López"
 datos_ep1 = cargar()
 cuentas = pd.DataFrame(datos_ep1["cuentas"])
 consumo = pd.DataFrame(datos_ep1["consumo"])
@@ -372,7 +373,7 @@ H += [P("10.4 Decisiones sobre comportamiento y experiencia", "h2"),
 
 construir("docs/Informe_Ejecutivo_StreamView_EA3.pdf", H, "Informe ejecutivo<br/>StreamView Analytics",
           "Catálogo, comportamiento y experiencia de reproducción<br/>ADY1104 Visualización de datos · Evaluación Final Transversal · Duoc UC<br/><br/>"
-          + equipo + "<br/>Diciembre de 2026")
+          + equipo + f"<br/>Docente: {docente}<br/>Diciembre de 2026")
 
 # ---------------------------------------------------------- RESUMEN ----
 R = [P("Resumen ejecutivo", "h1")]
@@ -402,7 +403,8 @@ R += [P("Impacto esperado", "h2"),
       P("La solución cambia qué evidencia ve quien decide: deja de usarse la popularidad como sustituto de la calidad, se adopta una referencia única de riesgo financiero (ROI mediano) y cada cifra muestra cuánta confianza merece. "
         "No se estiman ahorros porque no hay línea base; el informe propone cómo medir el impacto.")]
 construir("docs/Resumen_Ejecutivo_StreamView_EA3.pdf", R, "Resumen ejecutivo<br/>StreamView Analytics",
-          "Hallazgos, solución y recomendaciones<br/>ADY1104 · Evaluación Final Transversal · Duoc UC<br/>" + equipo)
+          "Hallazgos, solución y recomendaciones<br/>ADY1104 · Evaluación Final Transversal · Duoc UC<br/>"
+          + equipo + f"<br/>Docente: {docente}")
 
 
 def infografia():
